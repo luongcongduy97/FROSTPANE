@@ -73,7 +73,7 @@ If nobody is on the slope, the next traveller comes after 1.6 s, so quick player
 
 - Appear at the edge of the trees and creep towards the window while hidden. Later in a night they step out closer to you.
 - Back away at 1.3 m/s while seen. When one is pushed back to where it appeared, it dissolves and returns somewhere else after 4 to 7 s.
-- Two of them never come from the same side one after the other.
+- A new one steps out on the side opposite the one already on the slope.
 - The closer it is, the larger it is, and the more glass it takes to keep it in sight.
 - **Warning at 11 m:** cold blue pulse on the glass around it and a low breath.
 - **Close at 5 m:** the pane edges darken, breath fogs faster, rime spreads over the frame and a heartbeat starts.

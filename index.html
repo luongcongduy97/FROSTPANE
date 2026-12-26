@@ -885,7 +885,7 @@ on('go', () => openNight(0)); on('again', again); on('restart', again); on('resu
 document.querySelectorAll('[data-to]').forEach(b => b.onclick = () => { setMode(b.dataset.to); }); document.querySelectorAll('[data-home]').forEach(b => b.onclick = toTitle);
 document.querySelectorAll('.menu button').forEach(b => { b.addEventListener('pointerenter', () => AU.S.tick()); b.addEventListener('click', () => AU.S.press()); });
 const aim = e => { mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = 1 - e.clientY / innerHeight * 2; };
-addEventListener('pointerdown', e => { AU.init(); if (e.button === 0 && mode === 'play' && !e.target.closest('#tools')) { aim(e); mouse.down = true; mouse.has = false; } }, true);
+addEventListener('pointerdown', e => { AU.init(); if (mode === 'card' && modeT > .6 && !e.target.closest('#tools')) play(world.n); if (e.button === 0 && mode === 'play' && !e.target.closest('#tools')) { aim(e); mouse.down = true; mouse.has = false; } }, true);
 addEventListener('pointermove', aim); addEventListener('pointerup', e => { if (e.button === 0) mouse.down = false; }); addEventListener('contextmenu', e => e.preventDefault());
 const pause = () => { mouse.down = false; if (mode === 'play' && !world.lost) setMode('paused'); };
 addEventListener('blur', pause); document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) pause(); }); document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); AU.sleep(document.hidden); });
