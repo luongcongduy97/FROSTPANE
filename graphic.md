@@ -44,7 +44,7 @@ Resolution scales down automatically if the frame rate drops.
 
 **Light.** Ridges get normals from the height map. Stove light rakes across them in amber from the lower left, and the outside glows through in blue. Small facets glint as the view moves. Behind ice the outside is blurred in two steps, and the crystals scatter what shines through: a lantern becomes one round amber bloom, a Hollow becomes a pair of cold smudges. They can be told apart by shape as well as colour, so the player always knows where to scrape.
 
-**Scraped edges** pile up a bright rim of broken ice. **Freshly cleared glass** is wet, with fine streaks and beads that dry in a few seconds. **Melting** runs down in drips.
+**Scraped edges** pile up a bright rim of broken ice. **Freshly cleared glass** is wet, with fine streaks and beads that dry in a few seconds. **Melting** peels the glaze off first, so for a moment only the bare stems hang on the glass.
 
 ## Figures: different by shape first
 
@@ -57,24 +57,29 @@ Resolution scales down automatically if the frame rate drops.
 | When seen | lantern flares, walks | flinches, slides back |
 | When hidden | huddles down, lantern dims | leans forward, comes closer |
 
-Each traveller has their own coat, scarf and height.
+Each of the sixteen travellers has their own coat, scarf, height, hat and load: a postman's satchel, a basket of loaves, a fiddle case, a lamb, map tubes, a bell, a box of puppets. The next keeper carries rope and an ice axe.
 
 ## Effects
 
 - **Snowfall** in three depths: fine distant snow, mid flakes, large soft flakes close to the glass. All of it leans with the wind.
 - **Blizzard veils**: drifting sheets of snow haze between depth layers.
 - **Ice shavings**: chips and powder thrown off the blade, falling past the sill.
+- **Footprints** behind every traveller, filled in by the snow after about 25 s.
+- **Gusts**: snow streaks across one third of the glass before it freezes.
 - **Breath**: a soft bloom of condensation low on the pane, faster when a Hollow is near.
 - **Hollow warning**: a cold pulse in the ice around it and frost creeping onto the wooden frame.
 - **Stove**: amber light surges through the cabin and embers drift up.
-- **Lost night**: crystals race out from the Hollow's hand until the pane is white.
-- **Dawn**: sky turns rose and gold, the frost runs off the glass, sunlight falls on the sill.
+- **Lost night**: crystals race out from where the Hollow stands until the pane is white.
+- **Night cards**: frost closes over the whole window behind the text.
+- **Each night has its own light**: a violet dusk, a clear deep blue, then a darker and thicker storm.
+- **Dawn**: the sun rises over the pines, the snow turns rose and violet, the frost lets go of the glass, and the Hollow scatter into snow.
 
 ## Interface
 
 - Serif type from the system (Iowan / Palatino / Georgia), warm off-white, generous spacing. No boxes over the window.
-- **On the sill:** one small lantern per traveller, unlit until they arrive. This is the score.
+- **On the sill:** one small lantern per traveller, grey until they arrive. This is the score. Five on night 1, ten on night 2, sixteen on night 3, and the lit ones stay lit and warm the wood.
+- **Along the front of the sill:** the line each traveller says at the door.
 - **Top centre:** a thin line with a moon that crosses it as the night passes.
-- **Bottom left:** remaining logs, with the Space key.
+- **Bottom left:** remaining logs, with the Space key. **Bottom right:** sound and fullscreen.
 - Hints appear once, one short line, low on the pane.
 - Custom cursor: a brass ice scraper with a wooden handle that turns with the stroke.
