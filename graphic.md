@@ -1,0 +1,80 @@
+# FROSTPANE: graphics
+
+Rendered in 3D with WebGL2 through three.js r188 (WebGL renderer) and custom GLSL. Every mesh, texture and pattern is generated in code. There are no image or model files.
+
+## Idea
+
+Cold outside, warm inside, and a sheet of ice between them that is the most beautiful thing on screen.
+
+## Palette
+
+| Use | Colour |
+|---|---|
+| Night sky, high | `#0a1424` |
+| Night sky, horizon | `#3d5c80` |
+| Snow in shade / in moonlight | `#4f6f96` / `#bcd6ee` |
+| Pine trees | `#12222f` |
+| Frost body / crystal highlights | `#8fb4d6` / `#eef8ff` |
+| Hollow body / eyes | `#b9d4e2` / `#dffcff` |
+| Lantern light | `#ffb347`, core `#fff0c4` |
+| Stove light | `#ff8a3c` |
+| Cabin wood, dark / lit | `#2a160c` / `#8a5230` |
+| Text | `#f4ead8` |
+
+Amber means safe, people and warmth. Pale cyan-white means the Hollow. Neither colour is used for anything else outside.
+
+## Frame layout
+
+One fixed view from inside the cabin. The window fills about four fifths of the height. The camera drifts a few centimetres with the mouse, so the pane, the sill and the slope move against each other.
+
+## Render order
+
+1. **Outside**: sky, mountains, slope, trees, figures and snowfall into an off-screen HDR image.
+2. **Blur**: that image reduced and blurred at two sizes, for light passing through ice.
+3. **Cabin and pane**: the wall, frame, sill, scraper and ice chips. The pane shader bends, blurs and lights the outside image.
+4. **Finish**: bloom, filmic tone curve, vignette and fine grain.
+
+Resolution scales down automatically if the frame rate drops.
+
+## Frost (the centrepiece)
+
+**Crystal map.** At start-up, code grows feather ice over a 2048 x 1152 map: curved main stems that sweep in from the frame, side branches at about 55 degrees that shorten towards the tip, and fine barbs on those. Branches stop when they meet another crystal, which gives the natural seams of real window frost. Six-armed stars fill the gaps. The map stores ridge height and *growth order*: stems first, then branches from base to tip, then barbs, then the glaze between them.
+
+**Living frost.** The game simulation holds one thickness value per cell. The shader shows a crystal only when thickness passes its growth order. Thin frost is therefore a few bare stems, and it visibly branches and fills as it thickens.
+
+**Light.** Ridges get normals from the height map. Stove light rakes across them in amber from the lower left, and the outside glows through in blue. Small facets glint as the view moves. Behind ice the outside is blurred in two steps, so lanterns turn into soft amber blooms and Hollow eyes into cold smudges.
+
+**Scraped edges** pile up a bright rim of broken ice. **Freshly cleared glass** is wet, with fine streaks and beads that dry in a few seconds. **Melting** runs down in drips.
+
+## Figures: different by shape first
+
+| | Traveller | Hollow |
+|---|---|---|
+| Silhouette | short, round, bell-shaped coat, pack on the back, pointed hood | very tall, narrow, long arms, crown of ice spikes |
+| Base | two feet, clear walking bob | no feet, trails into drifting snow |
+| Movement | steady steps, side-to-side sway | slides without steps |
+| Light | swinging amber lantern that lights the snow | two pale eyes and no light on the snow |
+| When seen | lantern flares, walks | flinches, slides back |
+| When hidden | huddles down, lantern dims | leans forward, comes closer |
+
+Each traveller has their own coat, scarf and height.
+
+## Effects
+
+- **Snowfall** in three depths: fine distant snow, mid flakes, large soft flakes close to the glass. All of it leans with the wind.
+- **Blizzard veils**: drifting sheets of snow haze between depth layers.
+- **Ice shavings**: chips and powder thrown off the blade, falling past the sill.
+- **Breath**: a soft bloom of condensation low on the pane, faster when a Hollow is near.
+- **Hollow warning**: a cold pulse in the ice around it and frost creeping onto the wooden frame.
+- **Stove**: amber light surges through the cabin and embers drift up.
+- **Lost night**: crystals race out from the Hollow's hand until the pane is white.
+- **Dawn**: sky turns rose and gold, the frost runs off the glass, sunlight falls on the sill.
+
+## Interface
+
+- Serif type from the system (Iowan / Palatino / Georgia), warm off-white, generous spacing. No boxes over the window.
+- **On the sill:** one small lantern per traveller, unlit until they arrive. This is the score.
+- **Top centre:** a thin line with a moon that crosses it as the night passes.
+- **Bottom left:** remaining logs, with the Space key.
+- Hints appear once, one short line, low on the pane.
+- Custom cursor: a brass ice scraper with a wooden handle that turns with the stroke.
