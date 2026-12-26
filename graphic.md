@@ -42,7 +42,7 @@ Resolution scales down automatically if the frame rate drops.
 
 **Living frost.** The game simulation holds one thickness value per cell. The shader shows a crystal only when thickness passes its growth order. Thin frost is therefore a few bare stems, and it visibly branches and fills as it thickens.
 
-**Light.** Ridges get normals from the height map. Stove light rakes across them in amber from the lower left, and the outside glows through in blue. Small facets glint as the view moves. Behind ice the outside is blurred in two steps, so lanterns turn into soft amber blooms and Hollow eyes into cold smudges.
+**Light.** Ridges get normals from the height map. Stove light rakes across them in amber from the lower left, and the outside glows through in blue. Small facets glint as the view moves. Behind ice the outside is blurred in two steps, and the crystals scatter what shines through: a lantern becomes one round amber bloom, a Hollow becomes a pair of cold smudges. They can be told apart by shape as well as colour, so the player always knows where to scrape.
 
 **Scraped edges** pile up a bright rim of broken ice. **Freshly cleared glass** is wet, with fine streaks and beads that dry in a few seconds. **Melting** runs down in drips.
 
@@ -50,7 +50,7 @@ Resolution scales down automatically if the frame rate drops.
 
 | | Traveller | Hollow |
 |---|---|---|
-| Silhouette | short, round, bell-shaped coat, pack on the back, pointed hood | very tall, narrow, long arms, crown of ice spikes |
+| Silhouette | short, round, bell-shaped coat, pack on the back, pointed hood | very tall, narrow, long sleeves, branching ice antlers |
 | Base | two feet, clear walking bob | no feet, trails into drifting snow |
 | Movement | steady steps, side-to-side sway | slides without steps |
 | Light | swinging amber lantern that lights the snow | two pale eyes and no light on the snow |
