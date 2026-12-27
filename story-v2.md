@@ -2,7 +2,7 @@
 
 > Tài liệu này tiết lộ toàn bộ cốt truyện, kể cả cú twist.
 >
-> `story.md` vẫn mô tả bản game đang chạy. File này là đề xuất cho bản tiếp theo, chưa có gì trong đây được đưa vào `index.html`. Chữ hiện trong game giữ tiếng Anh, kèm nghĩa tiếng Việt.
+> **Gói A (chữ) đã có trong game.** Gói B và C chưa làm. `story.md` liệt kê đúng những gì game đang hiện. Chữ hiện trong game giữ tiếng Anh, kèm nghĩa tiếng Việt.
 
 ## 1. Bản hiện tại: có gì, thiếu gì
 
@@ -171,11 +171,10 @@ Mỗi Hollow có một cọc gỗ của riêng nó. Bị đẩy lùi, nó luôn 
 >
 > (Đừng đứng gần kính nữa, Ilse. / Tôi chỉ đếm thôi.)
 
-> *(tiếng búng dây đàn, giai điệu nền, dừng trước nốt cuối)*
-> *—You stopped.*
+> *—You stopped playing.*
 > *—That part isn't mine.*
 >
-> (Sao dừng? / Đoạn đó không phải của tôi.)
+> (Sao không đàn nữa? / Đoạn đó không phải của tôi.)
 
 **Thẻ đóng:** *"Two of them tonight. You keep looking for the third."* *(Đêm nay có hai. Bạn cứ tìm mãi con thứ ba.)*
 
@@ -331,7 +330,7 @@ Hơi thở phả lên mặt kính từ bên trong. Trên vệt mờ có một d�
 | 16 | "Every lantern on the slope is on your sill." (giữ nguyên) |
 | 11 đến 15 | "The cabin is loud and warm, and there is not one clean cup left." (giữ nguyên) |
 | 5 đến 10 | "The kettle is on. In the valley, more windows are lighting up." (giữ nguyên) |
-| 1 đến 4 | "It was a long night. **The rest of them came up with the sun.**" *(Những người còn lại lên đến nơi cùng mặt trời.)* |
+| 1 đến 4 | "It was a long night. **The rest of them came up with the sun.**" *(Những người còn lại lên đến nơi cùng mặt trời.)* Cho đến khi có gói C vẫn có thể cứu được 0 người, khi đó là "They came up with the sun." |
 
 > *Travellers brought home: 14 of 16*
 
@@ -386,7 +385,12 @@ Lần thua nào cũng hé thêm một chút. Người chơi giỏi không mất 
 
 Chia ba gói, mỗi gói chạy được độc lập.
 
-**Gói A, chỉ có chữ.** Sửa tám câu thoại, hai thẻ, tên người thứ mười sáu và một dòng kết. Thêm ba dòng thua, giờ trên thẻ đêm một, "1 of 1" và tiếng sau lưng. Động đến `PEOPLE`, `NIGHTS`, `say()`, `finish()`, `showEnd()`.
+**Gói A, chỉ có chữ. Đã xong.** Tám câu thoại, hai thẻ, tên người thứ mười sáu, một dòng kết, ba dòng thua, giờ trên thẻ đêm một, "1 of 1" và tám mẩu tiếng sau lưng. Hai mẩu còn lại phải chờ:
+
+- *"Why are those three dark?"* cần ba cây đèn cũ, thuộc gói B.
+- *"Should we wake them?"* thuộc đoạn "Chín phút", gói C.
+
+Thêm chúng vào `MURMURS` khi có cảnh.
 
 **Gói B, đồ vật và Hollow.**
 

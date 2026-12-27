@@ -57,7 +57,7 @@ Resolution scales down automatically if the frame rate drops.
 | When seen | lantern flares, walks | flinches, slides back |
 | When hidden | huddles down, lantern dims | leans forward, comes closer |
 
-Each of the sixteen travellers has their own coat, scarf, height, hat and load: a postman's satchel, a basket of loaves, a fiddle case, a lamb, map tubes, a bell, a box of puppets. The next keeper carries rope and an ice axe.
+Each of the sixteen travellers has their own coat, scarf, height, hat and load: a postman's satchel, a basket of loaves, a fiddle case, a lamb, map tubes, a bell, a box of puppets. The last one, who knocks, carries rope and an ice axe.
 
 ## Effects
 
@@ -78,7 +78,7 @@ Each of the sixteen travellers has their own coat, scarf, height, hat and load: 
 
 - Serif type from the system (Iowan / Palatino / Georgia), warm off-white, generous spacing. No boxes over the window.
 - **On the sill:** one small lantern per traveller, grey until they arrive. This is the score. Five on night 1, ten on night 2, sixteen on night 3, and the lit ones stay lit and warm the wood.
-- **Along the front of the sill:** the line each traveller says at the door.
+- **Along the front of the sill:** the line each traveller says at the door, and in dim italics what the people indoors say to each other.
 - **Top centre:** a thin line with a moon that crosses it as the night passes.
 - **Bottom left:** remaining logs, with the Space key. **Bottom right:** sound and fullscreen.
 - Hints appear once, one short line, low on the pane.

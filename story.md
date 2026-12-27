@@ -1,5 +1,7 @@
 # FROSTPANE: story
 
+This file lists the text in the game as it is now. What it all means, and the parts still to be built, are in `story-v2.md` (in Vietnamese, full spoilers).
+
 ## Premise
 
 You are the keeper of a small cabin on Harrow Pass. Tonight the longest blizzard of the year comes down, and it stays for three nights.
@@ -41,7 +43,7 @@ Both figures are drawn next to their rule, so the two silhouettes are known befo
 ## Night by night
 
 ### Night 1: First Snow (6 pm)
-Opening card: *"The storm came in at dusk. There are people on the slope."*
+Opening card, headed *"Night one, 6 pm"*: *"The storm came in at dusk. There are people on the slope."*
 
 Frost races over the title window, then the night begins. The window starts fully frosted. One amber glow moves behind it. There are no Hollow tonight.
 
@@ -51,10 +53,10 @@ Frost races over the title window, then the night begins. The window starts full
 
 | Traveller | Line at the door |
 |---|---|
-| Odd, the postman | "The letters are dry. I can't say the same for me." |
+| Odd, the postman | "Your letters are dry. I can't say the same for me." |
 | Maren, the beekeeper | "I brought honey. It's frozen solid, but I brought it." |
 | Old Tobias, the clockmaker | "Nine minutes late. Unforgivable." |
-| Ilse, the schoolteacher | "Thirty pupils, all safe at home. I'm the one who got lost." |
+| Ilse, the schoolteacher | "Thirty pupils, all safe at home. I count them twice now." |
 | Bram, the baker | "Is that a stove? Nobody move. I have dough." |
 
 Closing card: *"Night one is over. The storm is not."*
@@ -67,27 +69,44 @@ Opening card: *"Something out there moves when you are not looking."*
 
 | Traveller | Line at the door |
 |---|---|
-| Sunniva, the fiddler | "One string left. It's the good one." |
+| Sunniva, the fiddler | "One string left. It's the good one. The bow went on ahead." |
 | Doctor Linde | "Everyone sit down. Except you. You keep looking." |
 | Jory, the shepherd | "Room for two? She's only small, and she's mostly wool." |
 | Captain Roe | "Three days from any sea, and still I run aground." |
-| Wilhelmina, aged eighty-one | "I've walked this pass sixty winters. It has never stared back." |
+| Wilhelmina, aged eighty-one | "Sixty winters on this pass. Tonight something waved. I waved back, of course." |
 
-Closing card: *"They stood at the tree line until the lamps burned low."*
+Closing card: *"Two of them tonight. You keep looking for the third."*
 
 ### Night 3: The Long Dark (midnight)
-Opening card: *"The wind has found the window."*
+Opening card: *"The wind has found the window again."*
 
 - Hint, shown at the first gust: *"Gusts refreeze the glass."*
 
 | Traveller | Line at the door |
 |---|---|
-| Nils, the surveyor | "According to my map, this is a lake." |
+| Nils, the surveyor | "According to my map, this is a lake. And those three crosses are trees." |
 | Ada, the bell-ringer | "I rang until the rope froze. Did anyone hear?" |
-| Kasimir, the puppeteer | "Eleven of us, if you count the ones made of wood." |
-| Runa, the mapmaker | "Nils has my map upside down, doesn't he." |
-| Emil, the lamplighter | "I saw your window from the ridge. It was the only one lit." |
-| The next keeper | "You kept the light. Go and sleep. I'll watch." |
+| Kasimir, the puppeteer | "Twenty of us in the box. Don't be alarmed, one of them is you." |
+| Runa, the mapmaker | "Nils has my map upside down, doesn't he. Good. Leave it." |
+| Emil, the lamplighter | "Forty lamps on my round. Yours was the only one that went out." |
+| The one who knocked | "You kept the light. Go and sleep. I'll watch." |
+
+### Voices behind you
+
+What the people indoors say to each other. Shown on the sill in dim italics, one voice after another, with no names. They never cover a line at the door: if someone arrives in the middle, the exchange stops and is said again later.
+
+| Night | Needs indoors | Exchange |
+|---|---|---|
+| 1 | Maren | "Do they still take it in tea?" / "They used to." |
+| 1, closing card | | "Bread for how many?" / "Six." / "There's five of us." / "Six." The numbers follow how many are in: always one more than that. |
+| 2 | Sunniva | "You stopped playing." / "That part isn't mine." |
+| 2 | Doctor Linde | "Cold hands." / "How cold?" / "Let them keep looking." |
+| 2, closing card | Ilse | "Come away from the glass, Ilse." / "I was only counting." |
+| 3 | | "Who's going to ask?" / "Not yet. Let them finish." |
+| 3 | Ilse | "If you lose the light, stand still." I taught them that. / "We all did, Ilse." |
+| 3 | Kasimir | "Twenty bowls?" / "Twenty." |
+
+At least two people have to be indoors. Nobody starts talking while a hint is up or a Hollow is within 5 m, and nobody says anything after the last traveller has come in.
 
 ### Dawn (ending)
 The wind drops. The frost melts off the whole pane by itself and nothing grows back. The Hollow stand at the tree line, and the sunlight goes through them until they are only snow.
@@ -99,9 +118,10 @@ Ending text, by number of travellers saved out of 16:
 | 16 | "Every lantern on the slope is on your sill." |
 | 11 to 15 | "The cabin is loud and warm, and there is not one clean cup left." |
 | 5 to 10 | "The kettle is on. In the valley, more windows are lighting up." |
-| 0 to 4 | "It was a long night. You kept the fire, and the pass will open today." |
+| 1 to 4 | "It was a long night. The rest of them came up with the sun." |
+| 0 | "It was a long night. They came up with the sun." |
 
-Final line under all of them: *"Travellers brought home: N of 16"*
+Under all of them: *"Travellers brought home: N of 16"*. After six seconds that line fades, and in the same place comes the last line of the game: *"Brought home: 1 of 1"*
 
 Every night card also shows how many came in: *"N of 5 brought in tonight."* with the button `On to the next night`.
 
@@ -110,7 +130,15 @@ Buttons on the ending: `Keep watch again` / `Title screen`
 ## Losing a night
 
 - *"The glass went white."*
-- *"A Hollow reached the window."*
+- Under it, by how many times this watch has been lost:
+
+| Loss | Text |
+|---|---|
+| 1st | *"A Hollow reached the window."* |
+| 2nd | *"It did not break the glass."* |
+| 3rd | *"It knocked. Three times, the way people do."* |
+| 4th and later | *"It said something. The frost was too thick to hear."* |
+
 - Buttons: `Try this night again` (or `Space`) / `Title screen`
 
 ## Pause
