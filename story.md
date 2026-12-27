@@ -101,12 +101,49 @@ What the people indoors say to each other. Shown on the sill in dim italics, one
 | 1, closing card | | "Bread for how many?" / "Six." / "There's five of us." / "Six." The numbers follow how many are in: always one more than that. |
 | 2 | Sunniva | "You stopped playing." / "That part isn't mine." |
 | 2 | Doctor Linde | "Cold hands." / "How cold?" / "Let them keep looking." |
+| 2 | Captain Roe | "Why are those three dark?" / "Leave it, Captain." |
 | 2, closing card | Ilse | "Come away from the glass, Ilse." / "I was only counting." |
 | 3 | | "Who's going to ask?" / "Not yet. Let them finish." |
 | 3 | Ilse | "If you lose the light, stand still." I taught them that. / "We all did, Ilse." |
 | 3 | Kasimir | "Twenty bowls?" / "Twenty." |
 
 At least two people have to be indoors. Nobody starts talking while a hint is up or a Hollow is within 5 m, and nobody says anything after the last traveller has come in.
+
+### What people leave behind
+
+Nothing here is ever explained on screen. Each thing appears a moment after its owner's lantern is lit, and stays.
+
+| Who | What | Where |
+|---|---|---|
+| Odd | a tied bundle of letters, unopened | sill |
+| Maren | a jar of honey | sill |
+| Old Tobias | a pocket watch, stopped at nine minutes to four | hangs on the left post |
+| Ilse | one red mitten, a child's size | sill |
+| Bram | a tray with three loaves and one very small one | sill |
+| Sunniva | the fiddle: one string, an orange ribbon, no bow | hangs on the right post |
+| Doctor Linde | the doctor's bag, open and ready | sill |
+| Jory | the lamb, asleep | right end of the sill |
+| Captain Roe | nothing: the rime is wiped off the three old lanterns | |
+| Wilhelmina | knitting: the other red mitten, half done | sill |
+| Nils | a map of the pass, hung upside down, with three red crosses by the cabin | left post |
+| Ada | the bell, a yellow ribbon, no rope | sill |
+| Kasimir | three wooden figures by the three old lanterns, and a fourth with its back to the room, holding a scraper | sill |
+| Runa | nothing: the map is turned to face the wall | |
+| Emil | a lamplighter's pole | right wall, by the door |
+
+Already there before anyone comes: **three old lanterns** under rime at the left end of the sill, never lit and never counted, and a **mug of frozen water** at the right end.
+
+### The closing cards of nights 1 and 2
+
+While the card is up and somebody is indoors: the shadows of everyone brought in stand in a row on the frosted glass, around the keeper's own. An arm takes the cold mug away and sets down a hot one. Steam mists the glass, and a finger drawing shows in it, low down: a house, one big window, somebody in it waving. Nobody drinks the tea; it ices over again during the next night. All of it can be skipped with the button.
+
+### On the slope
+
+- **Three posts** stand in the snow about thirty steps from the door. Everybody walks round them.
+- **Sixteen tiny lights** at the edge of the trees: whoever has not set out yet, or did not get in. There are fewer each night.
+- **The three Hollow** are not alike, and each belongs to one of the posts. Looked at for three seconds in one night, each shows a colour under the rime. The first has an orange scarf and carries a bow, and breathes the first notes of the theme. The second is small, wears one red mitten, and waves. The third is broad and slow, with a yellow scarf and a turn of bell rope round the wrist.
+- **Once, on night 2,** if Jory's lamb and the small Hollow are in sight together, the lamb calls and the Hollow turns its head.
+- When a Hollow is near, the keeper's quick breath mists the glass and the same drawing shows.
 
 ### Dawn (ending)
 The wind drops. The frost melts off the whole pane by itself and nothing grows back. The Hollow stand at the tree line, and the sunlight goes through them until they are only snow.

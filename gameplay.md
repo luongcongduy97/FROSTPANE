@@ -64,7 +64,7 @@ If nobody is on the slope, the next traveller comes after 1.6 s, so quick player
 
 ## Travellers
 
-- Start at the tree line, about 33 m out, and follow a winding path to the door on the right.
+- Start at the tree line, about 33 m out, and follow a winding path to the door on the right, keeping at least 1.3 m from the three posts on the slope.
 - Walk at 1.6 m/s, so each needs about 23 to 25 seconds of being seen.
 - They stop after 0.35 s out of sight. Nothing hurts them, but a night is short: anyone still on the slope when it ends is not counted as saved. They shelter in the trees. Anyone within the last 4 m of the path is let in.
 - When a traveller arrives, a chime plays, they say one line, and their lantern is lit on the window sill.
@@ -73,7 +73,9 @@ If nobody is on the slope, the next traveller comes after 1.6 s, so quick player
 
 - Appear at the edge of the trees and creep towards the window while hidden. Later in a night they step out closer to you.
 - Back away at 1.3 m/s while seen. When one is pushed back to where it appeared, it dissolves and returns somewhere else after 4 to 7 s.
-- A new one steps out on the side opposite the one already on the slope.
+- There are three, always the same ones, each from the direction of its own post in the snow: the first left of centre, the second right, the third (night 3 only) in the middle.
+- The second is two thirds the size of the others. The third moves at 0.88 of the speed in the table.
+- Three seconds of being seen, added up over the night, bring out a colour on each. This changes nothing in the rules.
 - The closer it is, the larger it is, and the more glass it takes to keep it in sight.
 - **Warning at 11 m:** cold blue pulse on the glass around it and a low breath.
 - **Close at 5 m:** the pane edges darken, breath fogs faster, rime spreads over the frame and a heartbeat starts.

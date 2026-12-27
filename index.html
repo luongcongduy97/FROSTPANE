@@ -307,7 +307,7 @@ const NIGHTS = [                                  // edge: frost edge speed (m/s
   { ord: 'Night three', name: 'The Long Dark', open: 'The wind has found the window again.', shut: '', len: 130, edge: .106, hold: 1.7, logs: 3, folk: 6, most: 3, every: 18, creep: 1.65, far: [22, 12.5], ghosts: [5, 26, 66], gust: 1, wind: 4.6, storm: 1.22, tone: [.74, .80, .92], dusk: 0 }
 ];
 const PEOPLE = [                                  // who comes to the door, what they say, what they look like
-  { n: 'Odd, the postman', q: 'Your letters are dry. I can\u2019t say the same for me.', coat: 0x7a2f28, scarf: 0xe0b34c, trim: 0xe9dcc3, k: 1, hat: 3, gear: 'satchel' },
+  { n: 'Odd, the postman', q: 'Your letters are dry. I can\u2019t say the same for me.', coat: 0x7a2f28, scarf: 0x7f9fb8, trim: 0xe9dcc3, k: 1, hat: 3, gear: 'satchel' },
   { n: 'Maren, the beekeeper', q: 'I brought honey. It\u2019s frozen solid, but I brought it.', coat: 0x8f6a1e, scarf: 0xf2e6c8, trim: 0xe9dcc3, k: .94, hat: 0, gear: 'basket' },
   { n: 'Old Tobias, the clockmaker', q: 'Nine minutes late. Unforgivable.', coat: 0x4a3a66, scarf: 0xc9ced6, trim: 0xb9a27c, k: .95, hat: 2, gear: 'pack' },
   { n: 'Ilse, the schoolteacher', q: 'Thirty pupils, all safe at home. I count them twice now.', coat: 0x35506e, scarf: 0xb5443c, trim: 0xe6d9bd, k: .97, hat: 1, gear: 'satchel' },
@@ -320,8 +320,8 @@ const PEOPLE = [                                  // who comes to the door, what
   { n: 'Nils, the surveyor', q: 'According to my map, this is a lake. And those three crosses are trees.', coat: 0x8a5a24, scarf: 0x3f7480, trim: 0xefe3cf, k: 1.03, hat: 5, gear: 'tubes' },
   { n: 'Ada, the bell-ringer', q: 'I rang until the rope froze. Did anyone hear?', coat: 0x54708a, scarf: 0xe0b34c, trim: 0xe6e0d0, k: .95, hat: 1, gear: 'bell' },
   { n: 'Kasimir, the puppeteer', q: 'Twenty of us in the box. Don\u2019t be alarmed, one of them is you.', coat: 0x7a2f4a, scarf: 0x4aa090, trim: 0xe0b34c, k: 1, hat: 2, gear: 'puppet' },
-  { n: 'Runa, the mapmaker', q: 'Nils has my map upside down, doesn\u2019t he. Good. Leave it.', coat: 0x2f6460, scarf: 0xe6a050, trim: 0xe9dcc3, k: .93, hat: 0, gear: 'tubes' },
-  { n: 'Emil, the lamplighter', q: 'Forty lamps on my round. Yours was the only one that went out.', coat: 0x4a4038, scarf: 0xd9a03a, trim: 0xb8a890, k: 1.04, hat: 5, gear: 'pack' },
+  { n: 'Runa, the mapmaker', q: 'Nils has my map upside down, doesn\u2019t he. Good. Leave it.', coat: 0x2f6460, scarf: 0xcfdccf, trim: 0xe9dcc3, k: .93, hat: 0, gear: 'tubes' },
+  { n: 'Emil, the lamplighter', q: 'Forty lamps on my round. Yours was the only one that went out.', coat: 0x4a4038, scarf: 0x7d8f62, trim: 0xb8a890, k: 1.04, hat: 5, gear: 'pack' },
   { n: 'The one who knocked', q: 'You kept the light. Go and sleep. I\u2019ll watch.', coat: 0xc8ccd0, scarf: 0xb03a2c, trim: 0xf4ead8, k: 1.06, hat: 0, gear: 'keeper' }
 ];
 const FIRST = [0, 5, 10], ALL = PEOPLE.length;
@@ -331,6 +331,7 @@ const MURMURS = [                                 // what the people indoors say
   { n: 0, end: true, q: k => ['Bread for how many?', COUNT[k + 1] + '.', `There\u2019s ${COUNT[k].toLowerCase()} of us.`, COUNT[k + 1] + '.'] },
   { n: 1, who: 5, q: () => ['You stopped playing.', 'That part isn\u2019t mine.'] },
   { n: 1, who: 6, q: () => ['Cold hands.', 'How cold?', 'Let them keep looking.'] },
+  { n: 1, who: 8, q: () => ['Why are those three dark?', 'Leave it, Captain.'] },
   { n: 1, who: 3, end: true, q: () => ['Come away from the glass, Ilse.', 'I was only counting.'] },
   { n: 2, q: () => ['Who\u2019s going to ask?', 'Not yet. Let them finish.'] },
   { n: 2, who: 3, q: () => ['\u201cIf you lose the light, stand still.\u201d I taught them that.', 'We all did, Ilse.'] },
@@ -340,25 +341,31 @@ const LOST = ['A Hollow reached the window.', 'It did not break the glass.', 'It
 const T_BODY = [[0, 1.5, 1.4], [0, 1.15, 1.2], [.2, .95, 1], [-.2, .95, 1], [0, .7, 1], [.32, .75, 1.6], [0, .3, .8]];        // x, height, weight
 const H_BODY = [[0, 2.2, 1.6], [0, 1.95, 1.2], [-.2, 1.7, 1], [.2, 1.7, 1], [0, 1.4, 1], [0, 1, .9], [-.18, .7, .6], [.18, .7, .6], [0, .4, .5]];
 
+const STAKES = [                                  // three posts in the snow, thirty steps from the door. People walk round them. Each Hollow has one of its own: size and pace are the Hollow's
+  { x: -6.4, d: 23, h: 1, size: 1, pace: 1 }, { x: 6.6, d: 22.4, h: .74, size: .68, pace: 1 }, { x: .9, d: 23.6, h: 1.06, size: 1.03, pace: .88 }
+];
+
 class World {
   constructor(speed) { this.frost = new Frost(speed); this.eye = { x: 0, y: 1.62, z: 2.55 }; this.on = {}; this.reset(0); }
   emit(k, v) { this.on[k] && this.on[k](v); }
   reset(n, keepFrost) {
     this.n = n; this.N = NIGHTS[n]; this.t = 0; this.acc = 0; if (!keepFrost) this.frost.reset(1); this.travellers = []; this.hollows = []; this.home = []; this.came = 0; this.logs = this.N.logs; this.melt = 0;
-    this.lost = 0; this.over = false; this.danger = 0; this.nextT = .2; this.slots = [...this.N.ghosts]; this.side = Math.random() < .5 ? -1 : 1; this.nextG = 11; this.gust = null; this.lastG = -1;
+    this.lost = 0; this.over = false; this.danger = 0; this.nextT = .2; this.slots = this.N.ghosts.map((t, id) => ({ t, id })); this.gaze = [0, 0, 0]; this.bleat = false; this.side = Math.random() < .5 ? -1 : 1; this.nextG = 11; this.gust = null; this.lastG = -1;
     this.firstScrape = this.firstSeen = this.firstHollow = this.firstCold = false;
   }
   addTraveller() {
     const s = this.side = -this.side, x0 = s * rand(5, 13), pts = [[x0, 33], [-s * rand(2.5, 8), 24], [s * rand(2, 6.2), 15.5], [-s * rand(.6, 3.2) - .2, 9.6], [1.9, 5.8], [3.25, 4.4]];
-    const P = []; let len = 0;                                             // smooth path as a table of points and lengths
+    const P = [], Q = []; let len = 0;                                     // smooth path as a table of points and lengths
     for (let i = 0; i < pts.length - 1; i++) { const a = pts[Math.max(0, i - 1)], b = pts[i], c = pts[i + 1], e = pts[Math.min(pts.length - 1, i + 2)];
-      for (let k = 0; k < 16; k++) { const t = k / 16, f = j => .5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - e[j]) * t * t + (3 * b[j] - a[j] - 3 * c[j] + e[j]) * t * t * t), x = f(0), d = f(1); if (P.length) len += Math.hypot(x - P[P.length - 1][0], d - P[P.length - 1][1]); P.push([x, d, len]); } }
+      for (let k = 0; k < 16; k++) { const t = k / 16, f = j => .5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - e[j]) * t * t + (3 * b[j] - a[j] - 3 * c[j] + e[j]) * t * t * t), x = f(0), d = f(1); Q.push([x, d]); } }
+    const side = STAKES.map(p => Math.sign(Q.reduce((a, b) => Math.abs(b[1] - p.d) < Math.abs(a[1] - p.d) ? b : a)[0] - p.x) || 1);           // which side of each post to pass on
+    for (let [x, d] of Q) { STAKES.forEach((p, i) => x += side[i] * Math.max(0, 1.5 - side[i] * (x - p.x)) * Math.exp(-(((d - p.d) / 1.9) ** 2))); if (P.length) len += Math.hypot(x - P[P.length - 1][0], d - P[P.length - 1][1]); P.push([x, d, len]); }
     this.travellers.push({ P, len, s: 0, x: P[0][0], d: P[0][1], dx: 0, dd: -1, sight: 0, seen: false, away: 0, move: 0, hud: 1, ph: rand(TAU), who: FIRST[this.n] + Math.min(this.came++, this.N.folk - 1), k: 1, glow: 0 });
   }
-  addHollow() {
-    const other = this.hollows[0], sd = other ? -Math.sign(other.x0) : Math.random() < .5 ? -1 : 1;                       // two of them never come from the same side
+  addHollow(id) {
+    const p = STAKES[id];                                                                                                // always from the direction of its own post: one left, one right, one between
     const far = lerp(...this.N.far, clamp(this.t / this.N.len));                                                          // later in the night they step out of the trees closer to you
-    this.hollows.push({ x0: rand(.17, .36) * (far + 2.55) * sd, aim: rand(.15, .95) * sd, far, d: far, x: 0, k: 1, sight: 0, seen: false, back: 0, fade: 0, out: false, warned: false, ph: rand(9) });
+    this.hollows.push({ id, x0: (p.x / (p.d + 2.55) + rand(-.03, .03)) * (far + 2.55), aim: rand(.15, .95) * (id < 2 ? Math.sign(p.x) : Math.random() < .5 ? -.5 : .5), far, d: far, x: 0, k: p.size, thaw: 0, wave: 0, waved: false, look: 0, turn: 0, sight: 0, seen: false, back: 0, fade: 0, out: false, warned: false, ph: rand(9) });
   }
   sight(o, body) {                                                         // share of a figure that sits behind clear glass
     const e = this.eye, gy = slope(o.x, o.d); let a = 0, b = 0;
@@ -377,7 +384,7 @@ class World {
     while (this.acc >= 1 / 30) { this.acc -= 1 / 30; this.frost.step(1 / 30, N.edge); if (this.melt > 0) { this.melt -= 1 / 30; this.frost.melt(1 / 30, TUNE.meltHold); } if (this.gust && this.gust.t > 0) this.frost.gust(this.gust.side, 1 / 30); }
     const out = this.travellers.filter(o => !o.home).length; this.nextT -= dt;
     if (this.came < N.folk && out < N.most) { if (!out) this.nextT = Math.min(this.nextT, 1.6); if (this.nextT <= 0) { this.addTraveller(); this.nextT = N.every; } }
-    for (let i = 0; i < this.slots.length; i++) if ((this.slots[i] -= dt) <= 0) { this.slots.splice(i--, 1); this.addHollow(); }
+    for (let i = 0; i < this.slots.length; i++) if ((this.slots[i].t -= dt) <= 0) this.addHollow(this.slots.splice(i--, 1)[0].id);
     if (N.gust && !this.gust && this.t < N.len - 5 && (this.nextG -= dt) <= 0) { let sd; do sd = Math.random() * 3 | 0; while (sd === this.lastG); this.lastG = sd; this.gust = { side: sd, t: -TUNE.gustWarn }; this.emit('gust', sd); }
     if (this.gust && (this.gust.t += dt) > TUNE.gustT) { this.gust = null; this.nextG = rand(14, 20); }
 
@@ -397,17 +404,21 @@ class World {
 
     let near = 99;
     for (const o of this.hollows) {
-      const u = clamp((o.d - TUNE.reach) / (o.far - TUNE.reach)); o.x = lerp(o.aim, o.x0, u) + Math.sin(o.ph + o.d * .35) * .9 * sstep(0, .25, u); o.k = 1 + .32 * (1 - sstep(TUNE.reach, 9, o.d));
+      const u = clamp((o.d - TUNE.reach) / (o.far - TUNE.reach)); o.x = lerp(o.aim, o.x0, u) + Math.sin(o.ph + o.d * .35) * .9 * sstep(0, .25, u); o.k = STAKES[o.id].size * (1 + .32 * (1 - sstep(TUNE.reach, 9, o.d)));
       if (o.out) { o.fade -= dt * .8; continue; }
       o.fade = Math.min(1, o.fade + dt * .7); o.sight = this.sight(o, H_BODY); const was = o.seen; o.seen = o.sight > (o.seen ? TUNE.lose : TUNE.see);
       if (o.seen && !this.firstHollow) { this.firstHollow = true; this.emit('hollow', o); } if (o.seen && !was) this.emit('caught', o);
-      o.back = damp(o.back, o.seen ? 1 : 0, o.seen ? 7 : 3, dt); o.d += (o.back * TUNE.retreat - (1 - o.back) * N.creep) * dt;
-      if (o.d > o.far) { o.d = o.far; if (o.seen) { o.out = true; this.slots.push(rand(4, 7)); this.emit('gone', o); } }
+      o.back = damp(o.back, o.seen ? 1 : 0, o.seen ? 7 : 3, dt); o.d += (o.back * TUNE.retreat - (1 - o.back) * N.creep * STAKES[o.id].pace) * dt;
+      if (o.seen) this.gaze[o.id] += dt; o.thaw = sstep(1.2, 3, this.gaze[o.id]);                                       // what is looked at thaws: three seconds in one night bring out its colour
+      if (o.id === 1 && o.seen && !o.waved && this.gaze[1] > 2.6) { o.waved = true; o.wave = 2.8; } o.wave = Math.max(0, o.wave - dt);
+      o.look -= dt; o.turn = damp(o.turn, o.look > 0 ? o.at : 0, 3.5, dt);
+      if (o.d > o.far) { o.d = o.far; if (o.seen) { o.out = true; this.slots.push({ t: rand(4, 7), id: o.id }); this.emit('gone', o); } }
       if (!o.seen && o.d < 19 && !this.firstHollow && !this.firstCold) { this.firstCold = true; this.emit('cold', o); }
       if (o.d < TUNE.warn && !o.warned) { o.warned = true; this.emit('warn', o); } else if (o.d > TUNE.warn + 3) o.warned = false;
       near = Math.min(near, o.d);
       if (o.d <= TUNE.reach) { this.lost = 1e-3; const [u0, v0] = this.onPane(o, 1.6); this.lx = clamp(u0, .1, .9) * PANE.w; this.ly = clamp(v0, .1, .9) * PANE.h; this.emit('lost', o); return; }
     }
+    if (!this.bleat) { const j = this.travellers.find(o => o.seen && !o.home && PEOPLE[o.who].gear === 'lamb'), h = j && this.hollows.find(o => o.id === 1 && o.seen && !o.out); if (h) { this.bleat = true; h.look = 3.4; h.at = clamp((j.x - h.x) * .4, -.9, .9); this.emit('bleat', j); } }   // once: the lamb calls, the small one turns its head
     this.hollows = this.hollows.filter(o => !(o.out && o.fade <= 0)); this.danger = damp(this.danger, 1 - sstep(3, 17, near), 1.6, dt); this.near = near;
     if (this.t >= N.len) { for (const o of this.travellers) if (!o.home && o.len - o.s < TUNE.nearDoor) this.arrive(o); this.over = true; this.emit('over'); }
   }
@@ -522,6 +533,7 @@ const slab = (w, h, d, b = .02) => { const s = new THREE.Shape(), x = w / 2 - b,
   const f = new Build(), px = i => -4.7 + i * .72 + Math.sin(i * 1.7) * .08, pd = i => 5.4 + i * .95;   // an old fence and a woodpile, half buried
   for (let i = 0; i < 6; i++) { const x = px(i) - i * 1.35, d = pd(i), y = slope(x, d); f.add(tube(.05, .06, 1.05, 7), 0x3a2a22, 1, M4(x, y + .38, -d, .06 * Math.sin(i * 3), 0, .09 * Math.cos(i * 5))).add(ball(.085, 9, 6), 0xe8f2fb, 2, M4(x, y + .91, -d, 0, 0, 0, 1, .7, 1));
     if (i < 5) { const x1 = px(i + 1) - (i + 1) * 1.35, d1 = pd(i + 1), y1 = slope(x1, d1); if (i !== 2) f.add(stick([x, y + .68, -d], [x1, y1 + .66, -d1], .03, .03, 6), 0x3a2a22, 1).add(stick([x, y + .715, -d], [x1, y1 + .695, -d1], .024, .024, 6), 0xe8f2fb, 2); f.add(stick([x, y + .36, -d], [x1, y1 + .34, -d1], .028, .028, 6), 0x33251f, 1); } }
+  STAKES.forEach(({ x, d, h }, i) => { const y = slope(x, d), a = [.07, -.05, .03][i]; f.add(tube(.055, .07, h + .5, 7), 0x33241d, 1, M4(x, y + h / 2 - .25, -d, 0, i, a)).add(ball(.10, 9, 6), 0xe8f2fb, 2, M4(x - a * h * .5, y + h + .01, -d, 0, 0, 0, 1, .62, 1)).add(ball(.30, 12, 6), 0xdfeaf5, 2, M4(x, y - .04, -d, 0, 0, 0, 1.2, .42, 1)); });
   outside.add(new THREE.Mesh(f.done(), mat(`in vec3 aCol;in float aPart;out vec3 w,n,c;out float k;void main(){w=position;n=normal;c=aCol;k=aPart;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}`, `
   in vec3 w,n,c;in float k; void main(){vec3 N=normalize(n);float ml=sat(dot(N,KEY)*.8+.25);vec3 l=mix(S(.30,.42,.58)*.55+S(.62,.77,.95)*ml*.66,S(.72,.66,.80)*.8+S(1.,.8,.6)*ml,uDawn);
     l+=lamps(w,N)*1.5+vec3(1.,.47,.15)*glowing(w)*.55*uFire*sat(N.z*.6+.5); o_=vec4(haze(c*l,w),1.);}`)));
@@ -611,40 +623,51 @@ class TravellerView {
     this.g.position.set(X, y + ly, Z); this.g.material.uniforms.uSz.value = (1.9 + 1.5 * o.glow) * (1 + o.d * .035); this.g.material.uniforms.uI.value = (.55 + .6 * o.glow) * fl * far;
   }
 }
-function hollowGeo() {                                                      // very tall and narrow, long sleeves, branching ice antlers, no feet
+function hollowGeo(id) {                                                    // very tall and narrow, long sleeves, branching ice antlers, no feet. Parts 3.2 (moves with a sleeve) and 6 hide a colour under the rime
   const b = new Build(), c = 0xb4cfde;
-  b.add(lathe([[.44, -.1], [.36, .10], [.26, .45], [.195, .9], [.175, 1.3], [.195, 1.58], [.205, 1.72], [.185, 1.83], [.135, 1.92], [.088, 2.0], [.072, 2.08], [.06, 2.16]], 28), c, 0, M4(0, 0, 0, 0, 0, 0, 1, 1, .74));
+  b.add(lathe([[.44, -.1], [.36, .10], [.26, .45], [.195, .9], [.175, 1.3], [.195, 1.58], [.205, 1.72], [.185, 1.83], [.135, 1.92], [.088, 2.0], [.072, 2.08], [.06, 2.16]].map(([r, y]) => [r * (id === 2 ? 1 + .34 * sstep(1.0, 1.7, y) : 1), y]), 28), c, 0, M4(0, 0, 0, 0, 0, 0, 1, 1, .74));
   b.add(lathe([[0, 1.985], [.045, 2.0], [.078, 2.06], [.103, 2.16], [.112, 2.25], [.104, 2.34], [.076, 2.41], [.035, 2.45], [0, 2.458]], 24), c, 1, M4(0, 0, .035, 0, 0, 0, 1, 1, 1.05));
   for (const s of [-1, 1]) {
     const A = [[s * .050, 2.41, .0], [s * .115, 2.55, -.05], [s * .215, 2.66, -.09], [s * .275, 2.81, -.10], [s * .27, 2.98, -.07]], w = [.021, .017, .013, .009, .003];
     for (let i = 0; i < 4; i++) b.add(stick(A[i], A[i + 1], w[i], w[i + 1], 6), 0xcfe8f4, 2); for (const [i, x, y] of [[1, -.015, .20], [2, .13, .10], [3, .10, .13], [2, -.03, .17]]) b.add(stick(A[i], [A[i][0] + s * x, A[i][1] + y, A[i][2] + .03], w[i] * .85, .002, 5), 0xcfe8f4, 2);
-    const S = [[s * .135, 1.80, 0], [s * .245, 1.62, .015], [s * .285, 1.30, .04], [s * .272, .98, .10]], q = [.085, .070, .058, .070];                   // a long sleeve that widens at the wrist
+    const e = id === 2 ? .06 * s : 0, S = [[s * .135 + e, 1.80, 0], [s * .245 + e, 1.62, .015], [s * .285 + e, 1.30, .04], [s * .272 + e, .98, .10]], q = [.085, .070, .058, .070];                   // a long sleeve that widens at the wrist
     for (let i = 0; i < 3; i++) b.add(stick(S[i], S[i + 1], q[i], q[i + 1], 12), c, 3).add(ball(q[i], 12, 8), c, 3, M4(...S[i]));
-    for (let i = 0; i < 4; i++) { const x = s * (.235 + i * .024); b.add(stick([x, 1.0, .10], [x + s * .008, .76 - .035 * Math.sin(i * 1.1 + .3), .14], .0115, .008, 6), 0xd7ecf6, 3).add(stick([x + s * .008, .76 - .035 * Math.sin(i * 1.1 + .3), .14], [x, .62 - .04 * Math.sin(i * 1.1 + .3), .17], .008, .002, 6), 0xd7ecf6, 3); }
+    for (let i = 0; i < 4; i++) { const x = s * (.235 + i * .024) + e; b.add(stick([x, 1.0, .10], [x + s * .008, .76 - .035 * Math.sin(i * 1.1 + .3), .14], .0115, .008, 6), 0xd7ecf6, 3).add(stick([x + s * .008, .76 - .035 * Math.sin(i * 1.1 + .3), .14], [x, .62 - .04 * Math.sin(i * 1.1 + .3), .17], .008, .002, 6), 0xd7ecf6, 3); }
     b.add(ball(.0215, 12, 8), 0xffffff, 5, M4(s * .043, 2.245, .138, 0, s * .3, s * .18, 1.2, .74, .5));
   }
+  const scarf = (c, w, z) => b.add(new THREE.TorusGeometry(.105, .052, 9, 20), c, 6, M4(0, 2.0, .01, Math.PI / 2 - .1, 0, 0, 1, .9, 1)).add(slab(w, .62, .04, .014), c, 6, M4(-.07, 1.70, z, -.14, 0, .10)).add(slab(w * .9, .40, .04, .014), c, 6, M4(.05, 1.80, z - .01, -.14, 0, -.08));
+  if (id === 0) { scarf(0xd9703a, .13, .175); b.add(stick([-.262, 1.02, .17], [-.36, .30, .30], .013, .010, 6), 0x6b3f22, 3.2).add(stick([-.262, 1.02, .17], [-.22, 1.24, .13], .013, .013, 6), 0x6b3f22, 3.2).add(stick([-.285, 1.0, .185], [-.375, .33, .31], .005, .005, 4), 0xe9dcc3, 3.2); }   // the fiddler's colour, and a bow
+  if (id === 1) b.add(ball(.115, 12, 9), 0xc23a2c, 3.2, M4(.272, .84, .13, 0, 0, 0, .95, 1.25, .72)).add(ball(.05, 9, 7), 0xc23a2c, 3.2, M4(.17, .90, .14, 0, 0, .7, .9, 1.5, .8)).add(new THREE.TorusGeometry(.088, .034, 8, 18), 0xe6d9bd, 3.2, M4(.272, 1.0, .10, Math.PI / 2));   // one woollen mitten
+  if (id === 2) { scarf(0xe0b34c, .16, .232); for (let i = 0; i < 3; i++) b.add(new THREE.TorusGeometry(.082, .016, 6, 16), 0xb08a58, 3.2, M4(-.332, 1.0 + i * .036, .10, Math.PI / 2 + .12 * (i - 1))); b.add(stick([-.39, 1.0, .13], [-.40, .52, .20], .016, .013, 6), 0xb08a58, 3.2).add(ball(.03, 7, 5), 0xb08a58, 3.2, M4(-.40, .50, .20)); }   // the ringer's colour, and a turn of bell rope
   return b.done();
 }
-const HV = `in vec3 aCol;in float aPart;out vec3 w,n,c,lp;out float k;uniform float uBack,uNear,uPh;
-void main(){ vec3 p=position,m=normal; if(abs(aPart-3.)<.3){float q=sat((1.86-p.y)*.9);p.z+=q*(.75*uNear-.1*uBack);p.y+=q*q*.95*uNear;p.x*=1.+.12*uBack*q;}
+const HV = `in vec3 aCol;in float aPart;out vec3 w,n,c,lp;out float k;uniform float uBack,uNear,uPh,uWave,uTurn;
+void main(){ vec3 p=position,m=normal; if(uWave>.001&&abs(aPart-3.)<.3&&p.x>0.){float a=uWave*(2.55+.26*sin(uT*8.5)),s=sin(a),q=cos(a);p.xy-=vec2(.15,1.78);p.xy=vec2(p.x*q-p.y*s,p.x*s+p.y*q)+vec2(.15,1.78);m.xy=vec2(m.x*q-m.y*s,m.x*s+m.y*q);}   // an arm goes up and waves
+  if(abs(uTurn)>.001&&aPart>.5&&abs(aPart-3.)>.3&&aPart<5.5){float s=sin(uTurn),q=cos(uTurn);p.xz=vec2(p.x*q+p.z*s,p.z*q-p.x*s);m.xz=vec2(m.x*q+m.z*s,m.z*q-m.x*s);}
+  if(abs(aPart-3.)<.3){float q=sat((1.86-p.y)*.9);p.z+=q*(.75*uNear-.1*uBack);p.y+=q*q*.95*uNear;p.x*=1.+.12*uBack*q;}
   float h=p.y/2.2; p.x+=sin(uPh+uT*.8+h*2.4)*.055*h*h*2.; p.z+=h*h*(.22*(1.-uBack)-.24*uBack); p.x+=(h*h*.05)*sin(uPh*3.); if(aPart>.5&&abs(aPart-3.)>.3){float a=.13*sin(uPh*2.+uT*.31);p.x-=(p.y-2.1)*a;}
   if(p.y<.6){float q=(.6-p.y);p.x+=sin(uT*2.+p.y*9.+uPh)*.10*q-uWindV*.05*q;}
   lp=p;w=(modelMatrix*vec4(p,1.)).xyz;n=mat3(modelMatrix)*m;c=aCol;k=aPart;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}`;
-const HF = `in vec3 w,n,c,lp;in float k;uniform float uBack,uFade,uPh;
+const HF = `in vec3 w,n,c,lp;in float k;uniform float uBack,uFade,uPh,uThaw;
 void main(){ vec3 N=normalize(n),V=normalize(uCam-w); float nz=texture(tN,lp.xy*vec2(2.2,.55)+vec2(uPh,-uT*.05)).g,wh=texture(tN,gl_FragCoord.xy/256.).a;
   float al=smoothstep(-.15,.75,lp.y+(nz-.5)*.7)*uFade; if(al<wh*.98+.01)discard;
   if(abs(k-5.)<.3){o_=vec4(vec3(.72,.97,1.)*mix(5.5,2.2,uBack),1.);return;} ${FIG_LIGHT}
-  float fr=pow(1.-sat(dot(N,V)),1.8); vec3 a=c*(.30+.50*nz); vec3 col=a*(amb*.55+S(.78,.90,1.)*ml*.5)+S(.62,.84,.98)*fr*.58+S(.40,.62,.76)*.05; col*=.62+.38*smoothstep(.3,2.1,lp.y); if(abs(k-2.)<.3)col+=S(.6,.82,.95)*.10;
-  col=mix(col,haze(col,w),.82); o_=vec4(col,1.); }`;
+  float hid=max(step(abs(k-3.2),.05),step(abs(k-6.),.3)),dye=hid*smoothstep(nz*.5,nz*.5+.5,uThaw); float fr=pow(1.-sat(dot(N,V)),1.8)*(1.-.85*dye); vec3 a=mix(mix(c,S(.71,.81,.87),hid),c*1.5,dye)*(.30+.50*nz); vec3 col=a*(amb*.55+S(.78,.90,1.)*ml*.5)+S(.62,.84,.98)*fr*.58+S(.40,.62,.76)*.05; col*=.62+.38*smoothstep(.3,2.1,lp.y); if(abs(k-2.)<.3)col+=S(.6,.82,.95)*.10; col=mix(col,c*(.34+.62*ml+.25*N.y)*(.75+.5*nz),dye*.92);
+  col=mix(col,haze(col,w),.82-.40*dye); o_=vec4(col,1.); }`;
+const COLD = STAKES.map((_, id) => hollowGeo(id));
 class HollowView {
-  constructor() { this.m = new THREE.Mesh(hollowGeo(), mat(HV, HF, { uBack: u_(0), uNear: u_(0), uFade: u_(0), uPh: u_(0) })); this.g = new THREE.Mesh(plane1, glowMat(0x9fe6ff, .094)); this.g.renderOrder = 7; this.m.visible = this.g.visible = false; this.m.frustumCulled = this.g.frustumCulled = false; outside.add(this.m, this.g); }
+  constructor() { this.m = new THREE.Mesh(COLD[0], mat(HV, HF, { uBack: u_(0), uNear: u_(0), uFade: u_(0), uPh: u_(0), uWave: u_(0), uTurn: u_(0), uThaw: u_(0) })); this.g = new THREE.Mesh(plane1, glowMat(0x9fe6ff, .094)); this.g.renderOrder = 7; this.m.visible = this.g.visible = false; this.m.frustumCulled = this.g.frustumCulled = false; outside.add(this.m, this.g); }
   sync(o) {
-    this.m.visible = this.g.visible = !!o; if (!o) return; const u = this.m.material.uniforms, y = slope(o.x, o.d), near = 1 - sstep(2, 6, o.d); this.m.position.set(o.x, y, -o.d); this.m.scale.setScalar(o.k); this.m.rotation.y = Math.atan2(-o.x, o.d + 2.5) * .9;
+    this.m.visible = this.g.visible = !!o; if (!o) return; const u = this.m.material.uniforms, y = slope(o.x, o.d), near = 1 - sstep(2, 6, o.d); this.m.position.set(o.x, y, -o.d); this.m.scale.setScalar(o.k); this.m.rotation.y = Math.atan2(-o.x, o.d + 2.5) * .9; this.m.geometry = COLD[o.id]; u.uThaw.value = o.thaw; u.uTurn.value = o.turn; u.uWave.value = sstep(0, .5, o.wave) * (1 - sstep(2.3, 2.8, o.wave));
     u.uBack.value = o.back; u.uNear.value = near * (1 - o.back * .7); u.uFade.value = clamp(o.fade); u.uPh.value = o.ph;
-    const t = U.uT.value, b = o.back, h = 1.0205, X = (Math.sin(o.ph + t * .8 + h * 2.4) * .11 * h * h + h * h * .05 * Math.sin(o.ph * 3) - .145 * .13 * Math.sin(o.ph * 2 + t * .31)) * o.k, Z = (.16 + h * h * (.22 * (1 - b) - .24 * b)) * o.k, C = Math.cos(this.m.rotation.y), S = Math.sin(this.m.rotation.y);   // same sway as the vertex shader, for the point between the eyes
+    const t = U.uT.value, b = o.back, h = 1.0205, X = (Math.sin(o.ph + t * .8 + h * 2.4) * .11 * h * h + h * h * .05 * Math.sin(o.ph * 3) - .145 * .13 * Math.sin(o.ph * 2 + t * .31) + .138 * Math.sin(o.turn)) * o.k, Z = (.16 + h * h * (.22 * (1 - b) - .24 * b)) * o.k, C = Math.cos(this.m.rotation.y), S = Math.sin(this.m.rotation.y);   // same sway as the vertex shader, for the point between the eyes
     this.g.position.set(o.x + X * C + Z * S, y + 2.245 * o.k, -o.d - X * S + Z * C); this.g.material.uniforms.uSz.value = .92 * o.k; this.g.material.uniforms.uI.value = clamp(o.fade) * lerp(1.25, .5, o.back) * (.9 + .1 * Math.sin(U.uT.value * 3 + o.ph));
   }
 }
+
+const camp = PEOPLE.map((_, i) => {                                         // whoever has not set out yet waits at the edge of the trees: one still, tiny light each
+  const J = rng(i * 31 + 7), x = -16.6 + (i * 7 % 16) * 2.2 + (J() - .5) * 1.5, d = 34.4 + J() * 1.8, g = new THREE.Mesh(plane1, glowMat(0xffa640)); g.position.set(x, slope(x, d) + .55 + J() * .3, -d); g.material.uniforms.uSz.value = 1.25; g.renderOrder = 5; g.visible = false; outside.add(g); return { g, on: 0, ph: J() * 9 };
+});
 
 const prints = (() => {                                                    // footprints that the snow slowly fills in
   const N = 260, g = new THREE.InstancedBufferGeometry(), A = {}; g.index = plane1.index; g.setAttribute('position', plane1.attributes.position); for (const k of ['iA', 'iB']) { A[k] = new THREE.InstancedBufferAttribute(new Float32Array(N * 4), 4).setUsage(THREE.DynamicDrawUsage); g.setAttribute(k, A[k]); } A.iA.array.fill(-999); g.instanceCount = N;
@@ -660,6 +683,7 @@ vec3 room(vec3 w,vec3 n){ vec3 v=FP-w; float q=dot(v,v); float f=uFire*(1.+1.9*u
   vec3 u=vec3(1.5,3.1,2.1)-w; q=dot(u,u); c+=vec3(1.,.70,.42)*.85*(.2+.8*sat(dot(n,u)/sqrt(q)))/(.7+q*.7);
   if(w.y<1.5)for(int i=0;i<${ALL};i++){if(uSill[i].w<.01)continue;vec3 s=uSill[i].xyz-w;float r=dot(s,s);c+=vec3(1.,.55,.18)*uSill[i].w*.060*smoothstep(1.5,.75,w.y)*(.35+.65*sat(dot(n,s)/sqrt(r+.0001)))/(.02+r);}
   vec3 p=vec3(clamp(w.x,-1.6,1.6),clamp(w.y,.7,2.5),-.02)-w; float d=length(p); c+=mix(S(.42,.60,.82)*.42,S(1.,.80,.62)*1.5,uDawn)*sat(dot(n,p/d)*.9+.1)*exp(-d*3.2); return c; }`;
+const cup = { g: new THREE.Group(), arm: null, served: false };              // the mug on the sill: frozen water at first, later tea that somebody else keeps replacing
 const woodMat = (axis, tone = 1, seed = 0) => mat(`out vec3 w,n,p;void main(){p=position;w=(modelMatrix*vec4(p,1.)).xyz;n=mat3(modelMatrix)*normal;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}`, FIRE + `
   in vec3 w,n,p;uniform vec3 uA; void main(){ vec3 N=normalize(n); vec3 q=uA.x<.5?w:w.yxz; float r=q.y*3.1+q.z*2.3+uA.z;
     float g=texture(tN,vec2(q.x*.16+uA.z,r*.55)).r,g2=texture(tN,vec2(q.x*.42,r*3.4)).g,g3=texture(tN,vec2(q.x*2.2,r*9.)).b; float ring=.5+.5*sin((r*5.+g*7.)*3.);
@@ -669,9 +693,9 @@ const woodMat = (axis, tone = 1, seed = 0) => mat(`out vec3 w,n,p;void main(){p=
     float ri=smoothstep(.0,.30,(k-.52)-(ed-.012-.11*uDanger)*6.)*step(-.03,w.z)*step(.62,w.y)*sat(N.z*2.)*(1.-uDawn); c=mix(c,(S(.72,.86,.98)*.10+room(w,N)*.55*vec3(.8,.9,1.)),ri*.6);
     o_=vec4(c,1.); }`, { uA: u_(V3(axis, tone, seed)) });
 const propMat = em => mat(`in vec3 aCol;in float aPart;out vec3 w,n,c;out float k;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;n=mat3(modelMatrix)*normal;c=aCol;k=aPart;gl_Position=projectionMatrix*viewMatrix*p;}`, FIRE + `
-  in vec3 w,n,c;in float k;uniform float uEm; void main(){vec3 N=normalize(n),V=normalize(uCam-w);vec3 l=room(w,N);vec3 col=c*l;
+  in vec3 w,n,c;in float k;uniform float uEm,uShow,uRime,uSoft; void main(){if(uShow<texture(tN,gl_FragCoord.xy/256.).a)discard;vec3 N=normalize(n),V=normalize(uCam-w);vec3 l=room(w,N);l/=1.+uSoft*l;vec3 col=c*l;
     if(k>.5&&k<1.5){vec3 r=reflect(-V,N);col=c*(l*.55+vec3(1.,.55,.22)*pow(sat(dot(r,normalize(FP-w))),10.)*1.7*uFire*(1.+uStoke)+S(.6,.78,1.)*pow(sat(dot(r,normalize(vec3(.2,.6,-1.)))),7.)*.7+.35*pow(sat(dot(r,normalize(vec3(.5,.9,.5)))),22.));}
-    if(k>4.5)col=mix(S(.40,.46,.54)*l*.34+S(.3,.4,.5)*.06,vec3(1.,.60,.22)*2.6,uEm); o_=vec4(col,1.);}`, { uEm: u_(em || 0) });
+    if(k>4.5)col=mix(S(.40,.46,.54)*l*.34+S(.3,.4,.5)*.06,vec3(1.,.60,.22)*2.6,uEm); if(uRime>.01){float r=texture(tN,w.xy*4.+w.z*3.).r*.45+texture(tN,w.xy*13.+w.z*9.).g*.35+texture(tN,w.xy*30.).b*.20; col=mix(col,S(.60,.76,.92)*.05+l*.42*vec3(.80,.92,1.)*(.55+.9*r),smoothstep(.80-.50*uRime,1.05-.50*uRime,r+N.y*.22+.10)*.88);} o_=vec4(col,1.);}`, { uEm: u_(em || 0), uShow: u_(1), uRime: u_(0), uSoft: u_(0) });
 {
   const add = (w, h, d, x, y, z, ax, tone, seed, b) => { const m = new THREE.Mesh(slab(w, h, d, b), woodMat(ax, tone, seed)); m.position.set(x, y, z); cabin.add(m); return m; };
   for (let i = 0; i < 16; i++) { const y = -.05 + i * .235; if (y > .58 && y < 2.68) { add(2.4, .225, .1, -3.02, y, .0, 0, .62, i * .37, .022); add(2.4, .225, .1, 3.02, y, .0, 0, .62, i * .61 + 3, .022); } else add(8.6, .225, .1, 0, y, .0, 0, .62, i * .53, .022); }   // plank wall
@@ -679,13 +703,55 @@ const propMat = em => mat(`in vec3 aCol;in float aPart;out vec3 w,n,c;out float 
   add(3.24, .035, .1, 0, 2.486, -.04, 0, .85, 6.2, .008); add(.035, 1.8, .1, -1.586, 1.6, -.04, 1, .85, 7.1, .008); add(.035, 1.8, .1, 1.586, 1.6, -.04, 1, .85, 8.4, .008);
   add(4.1, .075, .46, 0, .60, .20, 0, 1.2, 9.3, .022);                                                                                    // sill
   const m = new Build(); m.add(lathe([[0, 0], [.052, 0], [.058, .012], [.057, .11], [.062, .118], [.053, .118], [.049, .10], [.049, .02], [0, .02]], 24), 0x35606a).add(new THREE.TorusGeometry(.034, .009, 8, 16, Math.PI * 1.1), 0x35606a, 0, M4(.054, .06, 0, 0, 0, -Math.PI * .55)).add(tube(.049, .049, .002, 20), 0x3a1c0c, 0, M4(0, .1, 0));
-  const mug = new THREE.Mesh(m.done(), propMat()); mug.position.set(1.44, .638, .2); mug.rotation.y = -.5; cabin.add(mug);
+  cup.mug = new THREE.Mesh(m.done(), propMat()); cup.mug.rotation.y = -.5; cup.ice = new THREE.Mesh(new Build().add(tube(.0492, .0492, .004, 20), 0xbfd8ea, 1, M4(0, .103, 0)).done(), propMat()); cup.g.add(cup.mug, cup.ice); cup.g.position.set(1.50, .638, .2); cabin.add(cup.g);
 }
+const lampGeo = D => { const b = new Build(); b.add(tube(.036, .04, .012, 6), D, 1, M4(0, .006, 0)).add(tube(.025, .028, .062, 6), 0xffe0a0, 5, M4(0, .045, 0)).add(new THREE.ConeGeometry(.042, .032, 6), D, 1, M4(0, .092, 0)).add(new THREE.TorusGeometry(.016, .003, 6, 14), D, 1, M4(0, .12, 0)); for (let k = 0; k < 6; k++) { const a = k * TAU / 6; b.add(tube(.003, .003, .066, 4), D, 1, M4(Math.cos(a) * .031, .045, Math.sin(a) * .031)); } return b.done(); };
 const sillLamps = PEOPLE.map((_, i) => {                               // one small lantern per traveller: this is the score
-  const b = new Build(), D = 0x5a3a20; b.add(tube(.036, .04, .012, 6), D, 1, M4(0, .006, 0)).add(tube(.025, .028, .062, 6), 0xffe0a0, 5, M4(0, .045, 0)).add(new THREE.ConeGeometry(.042, .032, 6), D, 1, M4(0, .092, 0)).add(new THREE.TorusGeometry(.016, .003, 6, 14), D, 1, M4(0, .12, 0)); for (let k = 0; k < 6; k++) { const a = k * TAU / 6; b.add(tube(.003, .003, .066, 4), D, 1, M4(Math.cos(a) * .031, .045, Math.sin(a) * .031)); }
-  const m = new THREE.Mesh(b.done(), propMat()), x = -1.47 + i * .168 + FIRST.filter(f => f && f <= i).length * .035; m.position.set(x, .638, .20); m.rotation.y = i * 1.7; m.scale.setScalar(1.12); cabin.add(m); const g = new THREE.Mesh(plane1, glowMat(0xff9a3c, 0, .03)); g.position.set(x, .69, .2); g.material.uniforms.uSz.value = .5; g.renderOrder = 9; cabin.add(g); U.uSill.value[i].set(x, .70, .20, 0);
+  const m = new THREE.Mesh(lampGeo(0x5a3a20), propMat()), x = -1.32 + i * .168 + FIRST.filter(f => f && f <= i).length * .035; m.position.set(x, .638, .20); m.rotation.y = i * 1.7; m.scale.setScalar(1.12); cabin.add(m); const g = new THREE.Mesh(plane1, glowMat(0xff9a3c, 0, .03)); g.position.set(x, .69, .2); g.material.uniforms.uSz.value = .5; g.renderOrder = 9; cabin.add(g); U.uSill.value[i].set(x, .70, .20, 0);
   return { m, g, on: 0, to: 0 };
 });
+const oldLamps = [[-1.772, 1.22], [-1.660, .92], [-1.552, 1.25]].map(([x, k], i) => { const m = new THREE.Mesh(lampGeo(0x3c4650), propMat()); m.position.set(x, .638, .185); m.rotation.y = i * .9 + .3; m.scale.setScalar(k); m.material.uniforms.uRime.value = 1; cabin.add(m); return m; });   // three that were here before: never lit, never counted
+
+/* what people leave behind. who: index of the traveller, it appears once their lantern is lit */
+const items = [], sillX = i => sillLamps[i].m.position.x, leave = (who, b, x, y, z, rx = 0, ry = 0, rz = 0, k = 1) => { const m = new THREE.Mesh(b.done(), propMat()); m.position.set(x, y, z); m.rotation.set(rx, ry, rz); m.scale.setScalar(k); m.visible = false; m.material.uniforms.uShow.value = 0; m.material.uniforms.uSoft.value = .75; cabin.add(m); items.push({ who, m, on: 0 }); return m; };
+{
+  const Y = .638, F = .305, W1 = 0x8a5a2e, W2 = 0x5a3820; let b;
+  b = new Build(); for (let i = 0; i < 6; i++) b.add(slab(.112, .0075, .07, .0015), i % 2 ? 0xe9dcc3 : 0xf6eedd, 0, M4((i * 7 % 3 - 1) * .003, .005 + i * .0085, -.035, 0, (i * 5 % 4 - 1.5) * .05));                                  // letters, tied and unopened
+  b.add(slab(.116, .078, .004, .0012), 0xf6eedd, 0, M4(.004, .040, .016, -.34)).add(stick([-.050, .070, .008], [.004, .038, .021], .0012, .0012, 4), 0x8d7a5c).add(stick([.058, .070, .008], [.004, .038, .021], .0012, .0012, 4), 0x8d7a5c).add(ball(.0085, 9, 6), 0xa32d22, 1, M4(.004, .040, .021, -.34, 0, 0, 1, 1, .4)).add(slab(.006, .057, .076, .001), 0x7a3a2a, 0, M4(-.030, .028, -.035)); leave(0, b, sillX(0), Y, F, 0, .12);
+  b = new Build(); b.add(lathe([[0, 0], [.036, 0], [.041, .008], [.041, .058], [.031, .070], [.031, .076], [0, .076]], 18), 0xd98a1e, 1).add(lathe([[.044, .062], [.036, .080], [.028, .086], [0, .088]], 14), 0xe9dcc3).add(new THREE.TorusGeometry(.033, .003, 5, 16), 0x7a3a2a, 0, M4(0, .072, 0, Math.PI / 2)).add(slab(.040, .024, .003, .001), 0xf4ead8, 0, M4(0, .034, .041)); leave(1, b, sillX(1), Y, F);
+  b = new Build(); b.add(ball(.034, 14, 10), 0xc23a2c, 0, M4(0, .056, 0, 0, 0, 0, 1, 1.28, .36)).add(ball(.013, 9, 7), 0xc23a2c, 0, M4(.036, .046, 0, 0, 0, -.7, .9, 1.7, .7)).add(slab(.056, .028, .024, .008), 0xe6d9bd, 0, M4(0, .012, 0)).add(slab(.058, .006, .026, .002), 0xc23a2c, 0, M4(0, .012, 0)); leave(3, b, sillX(3), Y, F, -.42, .15);   // one mitten, a child's size
+  b = new Build(); b.add(slab(.144, .010, .078, .003), W1, 0, M4(0, .006, 0)); for (const [x, z, k] of [[-.043, -.006, 1], [.002, -.012, 1.05], [.046, -.004, .98], [.030, .030, .52]]) b.add(ball(.024, 12, 9), 0xc98a44, 0, M4(x, .010 + .018 * k, z, 0, x * 4, 0, 1.0 * k, .82 * k, 1.1 * k)).add(slab(.030 * k, .003, .004, .001), 0xf0d9a8, 0, M4(x, .010 + .037 * k, z, 0, .5, 0)); leave(4, b, sillX(4), Y, F);      // three loaves and one very small one
+  b = new Build(); b.add(slab(.112, .058, .056, .012), 0x3a241c, 0, M4(0, .030, 0)).add(slab(.112, .044, .006, .002), 0x4a2f24, 0, M4(0, .072, -.040, -.55)).add(slab(.030, .009, .003, .001), 0xf4f0ea, 0, M4(0, .032, .030)).add(slab(.009, .030, .003, .001), 0xf4f0ea, 0, M4(0, .032, .030)); for (const [x, c] of [[-.034, 0x7fb0a0], [-.010, 0xe6d9bd], [.014, 0xb5643c], [.036, 0x7fb0a0]]) b.add(tube(.008, .009, .030, 9), c, 1, M4(x, .070, -.006)).add(tube(.005, .005, .008, 7), 0x5a3a20, 0, M4(x, .088, -.006)); leave(6, b, sillX(6), Y, F, 0, -.12);   // the doctor's bag, open and ready
+  b = new Build(); b.add(lathe([[0, 0], [.044, 0], [.056, .050], [.052, .050], [.042, .006], [0, .006]], 16), 0xa87a42); for (let i = 0; i < 3; i++) b.add(new THREE.TorusGeometry(.0465 + i * .0045, .0034, 5, 20), 0x7a5428, 0, M4(0, .010 + i * .017, 0, Math.PI / 2)); for (const [x, z, c] of [[-.022, -.010, 0xe9dcc3], [.020, -.016, 0x8a97a3], [.002, .014, 0xc23a2c]]) b.add(ball(.023, 12, 9), c, 0, M4(x, .054, z));
+  b.add(stick([-.046, .098, -.02], [.020, .050, .02], .0022, .0022, 5), 0xd8c49a).add(stick([.050, .102, -.01], [-.010, .050, .02], .0022, .0022, 5), 0xd8c49a).add(slab(.036, .040, .008, .003), 0xc23a2c, 0, M4(.008, .036, .054, .18)).add(slab(.038, .010, .010, .003), 0xe6d9bd, 0, M4(.008, .018, .058, .18)); leave(9, b, sillX(9), Y, F);                                                      // knitting: the other mitten, half done
+  b = new Build(); b.add(lathe([[0, .078], [.012, .077], [.025, .066], [.032, .034], [.047, .0], [.043, .0], [0, .004]], 20), 0xd2a04e, 1).add(new THREE.TorusGeometry(.011, .0035, 6, 14), 0xd2a04e, 1, M4(0, .088, 0)).add(new THREE.TorusGeometry(.0165, .0055, 6, 14), 0xe0b34c, 0, M4(0, .079, 0, Math.PI / 2)).add(slab(.014, .042, .004, .001), 0xe0b34c, 0, M4(-.014, .058, .030, .30, 0, -.18)).add(slab(.014, .034, .004, .001), 0xe0b34c, 0, M4(.012, .062, .029, .30, 0, .22)); leave(11, b, sillX(11), Y, F);   // the bell, without its rope
+  const doll = (b, x, z, k, coat, scarf, hair, turn = 1) => b.add(new THREE.ConeGeometry(.020 * k, .052 * k, 12), coat, 0, M4(x, .030 * k, z)).add(tube(.005 * k, .005 * k, .012 * k, 6), W1, 0, M4(x - .007 * k, .005 * k, z)).add(tube(.005 * k, .005 * k, .012 * k, 6), W1, 0, M4(x + .007 * k, .005 * k, z)).add(ball(.0125 * k, 12, 9), 0xdab27e, 0, M4(x, .064 * k, z)).add(ball(.0132 * k, 12, 8), hair, 0, M4(x, .068 * k, z - .003 * turn * k, 0, 0, 0, 1, .82, 1)).add(new THREE.TorusGeometry(.0095 * k, .0042 * k, 6, 12), scarf, 0, M4(x, .052 * k, z, Math.PI / 2));
+  b = new Build(); doll(b, -1.772, F, 1.12, 0x6f7f8c, 0xd9703a, 0x5a3820); doll(b, -1.660, F, .78, 0x7d8a94, 0xc23a2c, 0xb98a4a); doll(b, -1.552, F, 1.16, 0x66747f, 0xe0b34c, 0x3a2a20); leave(12, b, 0, Y, 0);                                    // three wooden figures set down beside the old lanterns
+  b = new Build(); doll(b, 0, 0, 1.15, 0x4c4038, 0x8a7a64, 0x4a3a2c, -1); b.add(stick([.014, .046, -.006], [.030, .062, -.016], .0030, .0026, 6), 0x4c4038).add(slab(.020, .009, .003, .001), 0xd2a04e, 1, M4(.031, .071, -.018)); leave(12, b, sillX(12), Y, .295, 0, .2);                                       // and one with its back to the room, holding a scraper
+  b = new Build(); b.add(ball(.10, 18, 12), 0x8a431c, 1, M4(0, -.115, 0, 0, 0, 0, 1, .98, .24)).add(ball(.080, 18, 12), 0x8a431c, 1, M4(0, .025, 0, 0, 0, 0, 1, 1.0, .28)).add(slab(.085, .09, .036, .012), 0x8a431c, 1, M4(0, -.045, 0)).add(stick([0, .085, .016], [0, .285, .010], .013, .010, 8), 0x2a1a12, 1).add(ball(.016, 10, 8), 0x6b3317, 1, M4(0, .300, .008, 0, 0, 0, 1, 1.25, 1.1)).add(slab(.026, .080, .010, .003), 0x20140e, 1, M4(0, -.150, .030)).add(slab(.044, .018, .010, .003), 0xd8b27a, 0, M4(0, -.070, .034)).add(stick([.004, -.112, .038], [.003, .290, .026], .0014, .0012, 5), 0xf4ead8, 1);
+  for (const x of [-.030, .030]) b.add(stick([x, -.085, .026], [x * .8, -.030, .028], .0026, .0026, 5), 0x20140e); for (const [x, y] of [[-.020, .275], [.020, .290], [-.020, .305], [.020, .318]]) b.add(ball(.0062, 7, 5), 0x20140e, 0, M4(x, y, .008, 0, 0, 0, 1.7, .8, .8)); b.add(new THREE.TorusGeometry(.017, .007, 6, 14), 0xd9703a, 0, M4(0, .215, .012, Math.PI / 2)).add(slab(.024, .11, .005, .002), 0xd9703a, 0, M4(-.020, .155, .026, 0, 0, -.16)); leave(5, b, 1.712, 1.52, .155, 0, 0, .05);   // the fiddle: one string, no bow
+  b = new Build(); b.add(tube(.050, .050, .014, 26), 0xc9963f, 1, M4(0, 0, 0, Math.PI / 2)).add(tube(.043, .043, .003, 26), 0xf4ead8, 0, M4(0, 0, .0085, Math.PI / 2)).add(new THREE.TorusGeometry(.010, .003, 6, 12), 0xc9963f, 1, M4(0, .061, 0)); for (let i = 0; i < 12; i++) { const a = i * TAU / 12; b.add(slab(.0028, i % 3 ? .005 : .009, .002, .0005), 0x2a1a12, 0, M4(Math.sin(a) * .037, Math.cos(a) * .037, .0105, 0, 0, -a)); }
+  for (const [a, l, r] of [[(3 + 51 / 60) / 12 * TAU, .022, .0021], [51 / 60 * TAU, .033, .0015]]) b.add(stick([0, 0, .012], [Math.sin(a) * l, Math.cos(a) * l, .012], r, r, 5), 0x1a100c); for (let i = 0; i < 9; i++) b.add(new THREE.TorusGeometry(.0052, .0013, 5, 9), 0xc9963f, 1, M4(0, .073 + i * .0085, 0, 0, i % 2 ? Math.PI / 2 : 0)); leave(2, b, -1.70, 1.80, .148);                                                                      // the watch: it stands at nine minutes to four
+  { const h = new Build(); h.add(tube(.006, .006, .05, 8), 0xb98a3c, 1, M4(0, 0, 0, Math.PI / 2)).add(slab(.030, .012, .012, .003), 0xb98a3c, 1, M4(0, .006, .026)); const m = new THREE.Mesh(h.done(), propMat()); m.position.set(-1.70, 1.948, .145); cabin.add(m); }                                                                                              // the catch it hangs from
+  b = new Build(); b.add(ball(.075, 16, 11), 0xeee6d8, 0, M4(0, .058, 0, 0, 0, 0, 1.38, .80, .88)); for (let i = 0; i < 24; i++) { const a = i * 2.4, r = Math.sqrt((i + .5) / 24); b.add(ball(.026, 9, 7), i % 3 ? 0xf7f1e6 : 0xe9dfcf, 0, M4(Math.cos(a) * r * .094, .062 + .048 * Math.sqrt(1 - r * r * .85), Math.sin(a) * r * .058)); }
+  b.add(ball(.030, 12, 9), 0x3a2c28, 0, M4(-.092, .046, .046, 0, .5, 0, 1.15, .86, .9)).add(ball(.012, 8, 6), 0x3a2c28, 0, M4(-.074, .060, .064, 0, 0, -.5, 1.7, .6, .7)).add(ball(.012, 8, 6), 0x3a2c28, 0, M4(-.106, .070, .030, 0, 0, .5, 1.7, .6, .7)).add(ball(.018, 8, 6), 0xf7f1e6, 0, M4(-.084, .074, .040)).add(ball(.014, 8, 6), 0x3a2c28, 0, M4(-.036, .013, .072, 0, 0, 0, 2.2, .8, .9)); items.lamb = leave(7, b, 1.775, Y, .235, 0, -.25);                                           // asleep
+  b = new Build(); b.add(stick([.05, -.75, .06], [0, 1.66, 0], .011, .009, 8), 0x7a5230).add(tube(.013, .015, .07, 8), 0xc9963f, 1, M4(0, 1.69, 0)).add(new THREE.TorusGeometry(.030, .0055, 6, 14, Math.PI * 1.2), 0xc9963f, 1, M4(-.030, 1.72, 0, 0, 0, -.5)).add(ball(.010, 8, 6), 0x2a1a12, 0, M4(0, 1.735, 0)); leave(14, b, 1.865, .72, .19);                                                                                                               // the lamplighter's pole, by the door
+}
+/* the map hangs upside down; the mapmaker turns its face to the wall */
+const sheet = (w, h, paint) => { const c = document.createElement('canvas'); c.width = w; c.height = h; paint(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 4; return t; };
+const chart = new THREE.Mesh(new THREE.PlaneGeometry(.17, .25, 1, 8), mat(`uniform float uTurn;out vec2 q;out vec3 w,n;void main(){q=uv;vec3 p=position;p.z+=.012*(1.-cos((uv.y-.5)*5.));float s=sin(uTurn),c=cos(uTurn);p.xz=vec2(p.x*c+p.z*s,p.z*c-p.x*s);w=(modelMatrix*vec4(p,1.)).xyz;n=vec3(s,0.,c);gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}`, FIRE + `
+  in vec2 q;in vec3 w,n;uniform sampler2D tM;uniform float uShow; void main(){ if(uShow<texture(tN,gl_FragCoord.xy/256.).a)discard; vec3 N=normalize(n);float f=N.z>0.?1.:0.; if(N.z<0.)N=-N; float g=texture(tN,q*vec2(1.7,2.5)).g; vec3 a=mix(S(.80,.70,.52)*(.8+.3*g),pow(texture(tM,q).rgb,vec3(2.2)),f);
+  o_=vec4(a*room(w,N),1.); }`, { uTurn: u_(0), uShow: u_(0), tM: u_(sheet(340, 500, (g, w, h) => {
+    g.fillStyle = '#d9c497'; g.fillRect(0, 0, w, h); const R = rng(12); for (let i = 0; i < 260; i++) { g.fillStyle = `rgba(120,80,40,${.03 + R() * .05})`; g.beginPath(); g.arc(R() * w, R() * h, 4 + R() * 26, 0, TAU); g.fill(); }
+    g.strokeStyle = '#7d6238'; g.lineWidth = 2.5; for (let k = 0; k < 7; k++) { g.beginPath(); for (let x = 0; x <= w; x += 8) { const y = 118 + k * 23 + Math.sin(x * .017 + k * .35) * 30 + Math.sin(x * .041 + 1) * 9; x ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); }
+    g.strokeStyle = '#2f1f14'; g.lineWidth = 7; g.strokeRect(14, 14, w - 28, h - 28); g.fillStyle = '#2f1f14'; g.textAlign = 'center'; g.font = '700 38px Georgia,serif'; g.fillText('HARROW PASS', w / 2, 70, w - 60); g.font = '700 40px Georgia,serif'; g.fillText('N', 284, 432); g.beginPath(); g.moveTo(284, 346); g.lineTo(268, 394); g.lineTo(284, 384); g.lineTo(300, 394); g.fill();
+    g.beginPath(); g.moveTo(140, 424); g.lineTo(140, 390); g.lineTo(170, 366); g.lineTo(200, 390); g.lineTo(200, 424); g.fill(); g.strokeStyle = '#a02a1e'; g.lineWidth = 11; g.lineCap = 'round'; for (const [x, y] of [[92, 292], [172, 278], [248, 296]]) { g.beginPath(); g.moveTo(x - 16, y); g.lineTo(x + 16, y); g.moveTo(x, y - 20); g.lineTo(x, y + 24); g.stroke(); }
+  })) }, { side: THREE.DoubleSide }));
+chart.position.set(-1.70, 1.42, .150); chart.rotation.z = Math.PI + .03; chart.visible = false; cabin.add(chart); chart.on = chart.turn = 0;
+/* an arm that comes in from the right with a mug of tea */
+const armGeo = c => new Build().add(stick([.148, .100, .052], [.92, .56, .32], .046, .085, 12), c).add(new THREE.TorusGeometry(.047, .013, 8, 18), 0xe9dcc3, 0, new THREE.Matrix4().compose(V3(.156, .105, .055), new THREE.Quaternion().setFromUnitVectors(V3(0, 0, 1), V3(.772, .46, .268).normalize()), V3(1, 1, 1))).add(ball(.036, 12, 9), 0xd9a07c, 0, M4(.108, .076, .034, 0, 0, .2, 1.25, .92, .85)).add(stick([.090, .092, .044], [.056, .086, .058], .0105, .009, 7), 0xd9a07c).add(stick([.088, .074, .052], [.050, .066, .060], .0105, .009, 7), 0xd9a07c).add(stick([.090, .056, .050], [.054, .046, .056], .010, .0085, 7), 0xd9a07c).add(stick([.098, .098, .020], [.062, .106, .006], .0105, .009, 7), 0xd9a07c).done();
+cup.arm = new THREE.Mesh(new THREE.BufferGeometry(), propMat()); cup.arm.visible = false; cabin.add(cup.arm); cup.sleeve = {};
+
 const scraper = new THREE.Group(), scraperTilt = new THREE.Group();
 {
   const b = new Build(), brass = 0xd2a04e; const s = new THREE.Shape(); s.moveTo(-BLADE, 0); s.lineTo(BLADE, 0); s.lineTo(BLADE * .86, .062); s.lineTo(.034, .098); s.lineTo(-.034, .098); s.lineTo(-BLADE * .86, .062); s.closePath();
@@ -712,7 +778,7 @@ const crystal = growCrystals(3);
 const frostTex = new THREE.DataTexture(new Uint8Array(GW * GH * 4), GW, GH, THREE.RGBAFormat); frostTex.magFilter = frostTex.minFilter = THREE.LinearFilter;
 const crystalTex = new THREE.DataTexture(crystal.px, CW, CH, THREE.RGBAFormat); crystalTex.magFilter = THREE.LinearFilter; crystalTex.minFilter = THREE.LinearMipmapLinearFilter; crystalTex.generateMipmaps = true; crystalTex.anisotropy = 4; crystalTex.needsUpdate = true;
 const paneMat = mat(`out vec2 u;out vec3 w;void main(){u=uv;w=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}`, FIRE + `
-in vec2 u;in vec3 w; uniform sampler2D tOut,tB1,tB2,tF,tC; uniform vec2 uRes; uniform vec4 uWarn; uniform float uBreath,uLost; uniform vec4 uGl[6]; uniform vec2 uGust;
+in vec2 u;in vec3 w; uniform sampler2D tOut,tB1,tB2,tF,tC; uniform vec2 uRes; uniform vec4 uWarn; uniform float uBreath,uLost; uniform vec4 uGl[6]; uniform vec2 uGust,uFog,uFolk; uniform sampler2D tD;
 vec4 soft(vec2 p){                                     // smooth (bicubic) read of the coarse frost grid
   vec2 r=vec2(${GW}.,${GH}.); p=p*r-.5; vec2 f=fract(p);p-=f; vec2 a=f*f,b=a*f; vec2 w0=(1.-3.*f+3.*a-b)/6.,w1=(4.-6.*a+3.*b)/6.,w3=b/6.,w2=1.-w0-w1-w3; vec2 g0=w0+w1,g1=w2+w3,h0=(w1/g0-.5+p)/r,h1=(w3/g1+1.5+p)/r;
   return (texture(tF,h0)*g0.x+texture(tF,vec2(h1.x,h0.y))*g1.x)*g0.y+(texture(tF,vec2(h0.x,h1.y))*g0.x+texture(tF,h1)*g1.x)*g1.y; }
@@ -754,6 +820,16 @@ void main(){
   col+=S(.80,.90,1.)*br0*.085+vec3(1.,.5,.2)*br0*fire*.10;
   col=mix(col,col*1.25+S(.7,.88,1.)*.10,bead*smoothstep(-.2,.35,dot(normalize(bc+1e-4),vec2(-.5,.8)))); col*=1.-bead*.12;
 
+  // a fogged patch low on the right, and what a finger once drew there: steam (uFog.x) or quick breath (uFog.y) brings it out
+  if(uFog.x+uFog.y>.01){ vec2 dq=(u-vec2(.765,.175))*vec2(3.2,1.8); float fg=max(uFog.x,uFog.y)*smoothstep(.47,.20,length(dq*vec2(.86,1.12))+(n1-.5)*.20),ink=texture(tD,clamp(dq/vec2(.60,.47)+.5,0.,1.)).r;
+    vec3 mist=S(.66,.77,.90)*(.25+lum(b2)*.55)+vec3(1.,.5,.2)*fire*.07; col=mix(col,mix(mist,col*.62,ink*.96),fg*.84); }
+
+  // people standing in a row behind you, between the stove and the glass; in the middle, your own back
+  if(uFolk.y>.01){ float sh=0.; vec2 P=(u-vec2(.5,0.))*vec2(3.2,1.8); P.x+=.012*sin(uT*.7+u.y*3.);
+    for(int i=-1;i<10;i++){ if(float(i)>=uFolk.x)break; float fi=float(i),k=i<0?1.75:1.+.10*sin(fi*5.1); vec2 c=i<0?vec2(0.,1.10):vec2((mod(fi,2.)<.5?-1.:1.)*(.50+.232*floor(fi*.5)),1.03+.10*sin(fi*2.4+.6)); vec2 a_=P-c,b_=a_+vec2(0.,.40*k);
+      float hd=length(a_*vec2(1.,.84))-.078*k,bd2=b_.y<0.?abs(b_.x)-.125*k:length(b_*vec2(1.,.46))-.125*k; sh=max(sh,smoothstep(.045,-.035,min(hd,bd2))*(i<0?1.:.86)); }
+    col*=1.-uFolk.y*sh*(.30+.42*cov); }
+
   // reflections of the room in clean glass
   float clr=1.-cov; vec2 rp=(w.xy-vec2(-1.28+uCam.x*1.1,1.02))*vec2(1.,1.25); col+=vec3(1.,.46,.16)*uFire*(1.+3.*uStoke)*exp(-dot(rp,rp)*3.6)*.026*(clr+.4);
   float st=smoothstep(.485,.5,abs(fract((u.x*3.2+u.y*1.3)*.62)-.5)); col+=S(.6,.75,.9)*.006*st*clr;
@@ -763,7 +839,11 @@ void main(){
   col+=S(.42,.86,1.)*uWarn.z*ring*(.05+.55*cov*(.22+c.r)); 
   if(uGust.y>.01){ float bd0=smoothstep(.25,.07,abs(u.x-uGust.x)+(n1-.5)*.10); vec2 gu=vec2(u.x,u.y+u.x*.16+.012*sin(u.x*9.+uT*3.)); float sk=texture(tN,vec2(gu.x*.9-uT*1.7,gu.y*3.1)).r*.45+texture(tN,vec2(gu.x*1.9-uT*2.9,gu.y*8.3)).g*.33+texture(tN,vec2(gu.x*3.7-uT*4.3,gu.y*21.)).r*.22; col+=S(.80,.90,1.)*bd0*uGust.y*(.05+.30*smoothstep(.46,.78,sk)); }   // snow thrown at the glass
   vec2 ed=min(u,1.-u)*vec2(3.2,1.8); col*=.72+.28*smoothstep(0.,.10,min(ed.x,ed.y)); col+=S(.85,.95,1.)*uLost*(.35+.5*c.r)*cov;
-  o_=vec4(col,1.); }`, { tOut: u_(null), tB1: u_(null), tB2: u_(null), tF: u_(frostTex), tC: u_(crystalTex), uRes: u_(new THREE.Vector2()), uWarn: u_(V4(.5, .5, 0, .4)), uBreath: u_(0), uLost: u_(0), uGl: u_([0, 1, 2, 3, 4, 5].map(() => V4())), uGust: u_(new THREE.Vector2()) });
+  o_=vec4(col,1.); }`, { tOut: u_(null), tB1: u_(null), tB2: u_(null), tF: u_(frostTex), tC: u_(crystalTex), uRes: u_(new THREE.Vector2()), uWarn: u_(V4(.5, .5, 0, .4)), uBreath: u_(0), uLost: u_(0), uGl: u_([0, 1, 2, 3, 4, 5].map(() => V4())), uGust: u_(new THREE.Vector2()), uFog: u_(new THREE.Vector2()), uFolk: u_(new THREE.Vector2()), tD: u_(sheet(280, 220, (g, w, h) => {
+  g.fillStyle = '#000'; g.fillRect(0, 0, w, h); g.strokeStyle = '#fff'; g.lineCap = g.lineJoin = 'round'; const L = (k, ...P) => { g.lineWidth = k; g.beginPath(); P.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); }, O = (k, x, y, r, a = 0, b = TAU) => { g.lineWidth = k; g.beginPath(); g.arc(x, y, r, a, b); g.stroke(); };
+  L(7, [30, 208], [27, 78], [138, 14], [254, 80], [249, 206], [30, 208]); L(6, [204, 46], [206, 12], [228, 14], [226, 58]); L(6, [62, 190], [59, 84], [219, 86], [216, 191], [62, 190]);   // a house with one big window
+  O(6, 128, 116, 14); L(7, [128, 131], [127, 184]); L(6, [127, 146], [98, 164]); L(6, [128, 146], [158, 134], [174, 108]); for (const [x, y] of [[166, 97], [175, 94], [184, 99]]) L(5, [174, 108], [x, y]);   // and somebody in it, waving
+})) });
 { const m = new THREE.Mesh(new THREE.PlaneGeometry(PANE.w, PANE.h), paneMat); m.position.set(0, PANE.y + PANE.h / 2, 0); cabin.add(m); }
 
 /* ================================================================ passes: outside -> blur x2 -> cabin -> bloom -> screen */
@@ -826,6 +906,9 @@ const AU = (() => {
     crack(v = .3, pan = rand(-.7, .7), t = c.currentTime) { for (let i = 0, n = rand(3, 7) | 0; i < n; i++) burst({ t: t + Math.random() * .17, f: rand(2000, 6200), q: 7, d: rand(.015, .05), v: v * rand(.5, 1.2), pan: pan + rand(-.15, .15), send: .25 }); tone({ t, f: 150, f1: 58, d: .13, v: v * .5, pan }); },
     gust(pan) { burst({ f: 380, f1: 1080, q: 2.4, a: 1.25, d: 2, v: .30, pan, send: .2 }); burst({ f: 520, q: .5, type: 'lowpass', buf: brown, a: 1.15, d: 2.2, v: .75, pan: pan * .6 }); for (let i = 0; i < 26; i++) burst({ t: c.currentTime + 1.2 + Math.random() * 1.1, f: rand(3000, 7500), q: 5, d: rand(.01, .04), v: rand(.04, .16), pan: pan + rand(-.25, .25) }); },
     stoke() { const t = c.currentTime; burst({ t, f: 190, f1: 620, q: .6, type: 'lowpass', buf: brown, a: .22, d: 1.7, v: 1, pan: -.4 }); tone({ t, f: 92, f1: 44, d: .5, v: .5, pan: -.3 }); for (let i = 0; i < 30; i++) burst({ t: t + .1 + Math.random() * 1.9, f: rand(900, 4200), q: 3, d: rand(.005, .03), v: rand(.1, .4), pan: rand(-.8, -.1) }); for (let i = 0; i < 12; i++) S.drip(t + .9 + Math.random() * 2.6); },
+    hum(pan) { const t = c.currentTime + .5; [293.66, 220, 349.23, 329.63].forEach((f, i) => { tone({ t: t + i * .78, f: f * .985, f1: f, a: .20, d: .75, v: .11, pan, send: .8 }); burst({ t: t + i * .78, f: f * 2, q: 14, a: .22, d: .7, v: .30, pan, send: .6 }); }); },   // the first notes of the theme, breathed
+    bleat(pan) { const t = c.currentTime, d = filt('bandpass', 1250, 1.1, panner(pan, sfx)); for (let i = 0; i < 7; i++) tone({ t: t + i * .072, f: 560 - i * 13, f1: 520 - i * 13, a: .012, d: .085, v: .22 * (1 - i * .09), type: 'sawtooth', dest: d }); },
+    clink() { const t = c.currentTime; for (const [f, v] of [[2350, .05], [3720, .03], [5480, .015]]) tone({ t, f, d: .16, v, pan: .6, send: .3 }); burst({ t, f: 520, q: 1.4, d: .05, v: .30, pan: .6 }); },
     drip(t = c.currentTime) { const f = rand(900, 1800); tone({ t, f, f1: f * .58, d: .09, v: .055, pan: rand(-.7, .7), send: .5 }); },
     step(pan, k) { const t = c.currentTime; burst({ t, f: 1000, f1: 520, q: .8, d: .07, v: .5 * k, dest: out, pan }); burst({ t: t + .075, f: 760, f1: 420, q: .8, d: .06, v: .3 * k, dest: out, pan }); },
     home() { const t = c.currentTime; [587.33, 739.99, 880, 1174.7].forEach((f, i) => bell(t + i * .13, f, .15, sfx)); for (const [x, v] of [[.95, .5], [1.14, .4]]) { tone({ t: t + x, f: 190, f1: 105, d: .1, v, pan: .6 }); burst({ t: t + x, f: 420, q: 1.6, d: .05, v: v * .6, pan: .6, send: .2 }); } burst({ t: t + 1.55, f: 2500, q: 6, d: .03, v: .3, pan: .6 }); tone({ t: t + 1.6, f: 130, f1: 80, d: .16, v: .28, pan: .6 }); },
@@ -888,14 +971,14 @@ const drawLogs = () => { $('logbox').innerHTML = Array.from({ length: world.N.lo
 const drawSill = () => sillLamps.forEach((l, i) => { const n = i < FIRST[1] ? 0 : i < FIRST[2] ? 1 : 2; l.show = n <= world.n; l.to = l.show && (n < world.n ? l.lit : world.home.includes(i)) ? 1 : 0; });
 const drawBest = () => { const b = store.get('best', -1); $('best').textContent = b >= 0 ? `Best watch: ${b} of ${ALL} brought home` : ''; };
 
-function toTitle() { world.reset(0); world.frost.reset(0); for (let i = 0; i < 120; i++) world.frost.step(1 / 30, .10); world.travellers = []; U.uDawn.value = 0; saved = [0, 0, 0]; sillLamps.forEach(l => { l.lit = false; l.to = 0; l.show = false; }); unhint(); unsay(); shush(0); stoke = 0; drawBest(); setMode('title'); AU.song(false); }
-function openNight(n) { world.reset(n, true); if (n === 0) { saved = [0, 0, 0]; losses = 0; sillLamps.forEach(l => l.lit = false); } U.uDawn.value = 0; drawLogs(); drawSill(); unsay(); shush(0); unhint(); $('cardO').textContent = world.N.ord; $('cardN').textContent = world.N.name; $('cardP').textContent = world.N.open; setMode('card'); AU.S.crack(.4); if (n) AU.song(false); }
+function toTitle() { cup.full = cup.served = false; world.reset(0); world.frost.reset(0); for (let i = 0; i < 120; i++) world.frost.step(1 / 30, .10); world.travellers = []; U.uDawn.value = 0; saved = [0, 0, 0]; sillLamps.forEach(l => { l.lit = false; l.to = 0; l.show = false; }); unhint(); unsay(); shush(0); stoke = 0; drawBest(); setMode('title'); AU.song(false); }
+function openNight(n) { cup.full = n > 0 && cup.served; world.reset(n, true); if (n === 0) { saved = [0, 0, 0]; losses = 0; sillLamps.forEach(l => l.lit = false); } U.uDawn.value = 0; drawLogs(); drawSill(); unsay(); shush(0); unhint(); $('cardO').textContent = world.N.ord; $('cardN').textContent = world.N.name; $('cardP').textContent = world.N.open; setMode('card'); AU.S.crack(.4); if (n) AU.song(false); }
 function play(n) { world.reset(n); stoke = 0; drawLogs(); drawSill(); unsay(); shush(10); told.clear(); unhint(); setMode('play'); AU.S.crack(.3); if (n === 0) hint('Hold left mouse and drag to scrape the frost.', 999); }
 function again() { AU.song(false); play(world.n); }
 function finish() {                                                         // the night is over
   saved[world.n] = world.home.length; for (const i of world.home) sillLamps[i].lit = true; drawSill(); unhint();
-  if (world.n < 2) { $('wonT').textContent = world.N.shut; $('wonP').textContent = `${world.home.length} of ${world.N.folk} brought in tonight.`; setMode('won'); lull = Math.min(lull, 1.2); AU.S.gone(0); return; }
-  shush(0); setMode('dawn'); AU.song(true); world.travellers = []; world.gust = null; world.hollows = [-7.5, 1.2, 9].map((x, i) => ({ x, x0: x, d: 27 + i * 2.2, far: 40, aim: x, k: 1, sight: 1, seen: true, back: .25, fade: 1, out: false, ph: i * 2 })); store.set('best', Math.max(total(), store.get('best', -1)));
+  if (world.n < 2) { cup.served = indoors().length > 0; cup.rang = false; $('wonT').textContent = world.N.shut; $('wonP').textContent = `${world.home.length} of ${world.N.folk} brought in tonight.`; setMode('won'); lull = Math.min(lull, 1.2); AU.S.gone(0); return; }
+  shush(0); setMode('dawn'); AU.song(true); world.travellers = []; world.gust = null; world.hollows = STAKES.map(({ x, d, size }, id) => ({ id, thaw: 1, wave: 0, turn: 0, x: x * 1.12, x0: x, d: d + 3.4, far: 40, aim: x, k: size, sight: 1, seen: true, back: .25, fade: 1, out: false, ph: [0, 4, 2][id] })); store.set('best', Math.max(total(), store.get('best', -1)));
 }
 function showEnd() { const n = total(); $('endT').textContent = n >= 16 ? 'Every lantern on the slope is on your sill.' : n >= 11 ? 'The cabin is loud and warm, and there is not one clean cup left.' : n >= 5 ? 'The kettle is on. In the valley, more windows are lighting up.' : `It was a long night. ${n ? 'The rest of them' : 'They'} came up with the sun.`; $('endP').textContent = `Travellers brought home: ${n} of ${ALL}`; $('endP').className = ''; brought = false; setMode('end'); }
 
@@ -905,7 +988,7 @@ world.on = {
   seen: () => { if (world.n === 0) hint('They walk while you can see them.', 5); }, hollow: () => { if (world.n === 1) hint('Pale eyes. Keep it in sight and it backs away.', 6); }, cold: () => { if (world.n === 1) hint('Something cold is behind the frost. Look at it.', 6); },
   home: o => { sillLamps[o.who].to = 1; say(PEOPLE[o.who]); AU.S.home(); }, step: o => { const s = o.ph / Math.PI & 1 ? 1 : -1, a = Math.atan2(o.dx, -o.dd); prints(o.x + Math.cos(a) * .12 * s, o.d + Math.sin(a) * .12 * s, a); AU.S.step(panOf(o), clamp(3.2 / (o.d - 1), .06, .8)); },
   stoke: () => { stoke = 1; drawLogs(); AU.S.stoke(); for (let i = 0; i < 46; i++) FX(rand(-1.9, -.5), rand(.3, .65), rand(.2, .7), rand(-.1, .5), rand(.5, 1.7), 0, rand(1, 2.4), rand(.006, .014), 2, -.1); },
-  gust: sd => { AU.S.gust(sd * .8 - .8); if (!world.toldGust) { world.toldGust = true; hint('Gusts refreeze the glass.', 5); } }, warn: o => { if (time - warnT > 7) { warnT = time; AU.S.warn(panOf(o)); } }, caught: o => AU.S.caught(panOf(o)), gone: o => AU.S.gone(panOf(o)), lost: () => { unhint(); unsay(); shush(0); $('lostP').textContent = LOST[Math.min(losses++, LOST.length - 1)]; AU.S.lost(); }, over: finish
+  gust: sd => { AU.S.gust(sd * .8 - .8); if (!world.toldGust) { world.toldGust = true; hint('Gusts refreeze the glass.', 5); } }, warn: o => { if (time - warnT > 7) { warnT = time; AU.S.warn(panOf(o)); if (o.id === 0) AU.S.hum(panOf(o)); } }, caught: o => AU.S.caught(panOf(o)), bleat: o => AU.S.bleat(panOf(o)), gone: o => AU.S.gone(panOf(o)), lost: () => { unhint(); unsay(); shush(0); $('lostP').textContent = LOST[Math.min(losses++, LOST.length - 1)]; AU.S.lost(); }, over: finish
 };
 const icon = () => { $('mute').innerHTML = `<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="currentColor"/>${AU.muted || !AU.vol ? '<path d="M16 9.5l5 5M21 9.5l-5 5"/>' : '<path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.5a8 8 0 0 1 0 11"/>'}</svg>`; $('mute').setAttribute('aria-label', AU.muted ? 'Turn sound on' : 'Mute'); $('vol').value = AU.muted ? 0 : AU.vol * 100; };
 const mute = () => { AU.init(); AU.setMute(!AU.muted); icon(); }, fullscreen = () => { const d = document, p = d.fullscreenElement ? d.exitFullscreen() : d.documentElement.requestFullscreen && d.documentElement.requestFullscreen(); if (p && p.catch) p.catch(() => { }); };
@@ -942,6 +1025,7 @@ function scrapeInput(dt) {
 }
 function syncViews(dt) {
   walkers.forEach((v, i) => v.sync(world.travellers[i], i, time)); ghosts.forEach((v, i) => v.sync(world.hollows[i]));
+  camp.forEach((c, i) => { const away = sillLamps[i].lit || world.home.includes(i) || world.travellers.some(o => o.who === i); c.on = damp(c.on, away ? 0 : 1, 2.5, dt); c.g.visible = c.on > .02 && U.uDawn.value < .98; c.g.material.uniforms.uI.value = c.on * (1 - U.uDawn.value) * .34 / U.uStorm.value * (1 + .16 * Math.sin(time * 5 + c.ph) + .10 * Math.sin(time * 8.3 + c.ph * 2)); });
   frostTex.image.data.set(world.frost.pack()); frostTex.needsUpdate = true;
   let n = null; for (const o of world.hollows) if (!o.out && (!n || o.d < n.d)) n = o; const W4 = paneMat.uniforms.uWarn.value; W4.z = damp(W4.z, n && n.d < TUNE.warn && !world.lost ? lerp(1, .35, sstep(TUNE.reach, TUNE.warn, n.d)) * (1 - .75 * n.back) : 0, 4, dt);
   if (n) { const [a, b] = world.onPane(n, 1.7); W4.x = a; W4.y = b; W4.w = lerp(.75, .30, sstep(1.5, 11, n.d)); }
@@ -951,10 +1035,25 @@ function syncViews(dt) {
   }
   paneMat.uniforms.uLost.value = world.lost ? sstep(.1, 1.1, world.lost) * (1 - .55 * sstep(1.4, 3, world.lost)) : 0;
   for (let i = 0; i < ALL; i++) { const l = sillLamps[i]; l.on = damp(l.on, l.to, 3, dt); l.m.visible = l.show; l.g.visible = l.on > .01; const k = l.on * (1 + .08 * Math.sin(time * 9 + i * 2)); l.m.material.uniforms.uEm.value = k; l.g.material.uniforms.uI.value = k * .55; U.uSill.value[i].w = k; }
+  const inside = i => sillLamps[i].show && sillLamps[i].to > 0 && sillLamps[i].on > .95;                                              // the knock, the latch, then what they brought
+  for (const t of items) { t.on = damp(t.on, inside(t.who) ? 1 : 0, 3.5, dt); t.m.visible = t.on > .01; t.m.material.uniforms.uShow.value = t.on > .99 ? 1 : t.on; } items.lamb.scale.y = 1 + .022 * Math.sin(time * 1.7);
+  chart.on = damp(chart.on, inside(10) ? 1 : 0, 3.5, dt); chart.turn = damp(chart.turn, inside(10) && inside(13) ? Math.PI : 0, 2.2, dt); chart.visible = chart.on > .01; chart.material.uniforms.uShow.value = chart.on > .99 ? 1 : chart.on; chart.material.uniforms.uTurn.value = chart.turn;
+  for (const l of oldLamps) { const r = l.material.uniforms.uRime; r.value = damp(r.value, inside(8) ? .04 : 1, 1.1, dt); }                  // the captain wipes them and puts them back
+  tea();
   const up = mode === 'play' || mode === 'paused'; scraper.visible = up && !world.lost;                                             // the scraper turns with the stroke; its handle stays towards the hand
   let a = Math.atan2(mouse.diry, mouse.dirx) - Math.PI / 2; const rest = -2.55; for (const o of [a, a + Math.PI]) { let d = Math.atan2(Math.sin(o - rest), Math.cos(o - rest)); if (Math.abs(d) <= Math.PI / 2) a = rest + d; }
   const da = Math.atan2(Math.sin(a - mouse.ang), Math.cos(a - mouse.ang)); mouse.ang += da * (1 - Math.exp(-11 * dt)); const hx = -Math.sin(mouse.ang), hy = Math.cos(mouse.ang);
   scraper.position.set(mouse.px - hx * .01, mouse.py - hy * .01, lerp(.075, .012, mouse.press)); scraper.rotation.z = mouse.ang; scraperTilt.rotation.x = lerp(.55, .42, mouse.press) + Math.sin(time * 61) * .012 * mouse.press * mouse.grit;
+}
+function tea() {                                                          // after each of the first two nights somebody takes the cold mug away and brings a hot one. Nobody drinks it
+  const c = mode === 'won' && cup.served ? modeT : -1, reach = c < 0 ? 1 : c < 2.4 ? 1 - sstep(.5, 1.3, c) + sstep(1.5, 2.3, c) : 1 - sstep(2.6, 3.5, c) + sstep(3.9, 4.8, c), held = c > 1.4 && c < 3.6, hot = c > 2.4, off = reach * .72, up = held ? sstep(0, .15, reach) * .05 : 0;
+  const ice = (hot ? 0 : cup.full ? sstep(.45, 1, world.t / world.N.len) : 1) * (1 - U.uDawn.value), pu = paneMat.uniforms;
+  cup.g.position.x = 1.50 + (held ? off : 0); cup.g.position.y = .638 + up; cup.ice.visible = ice > .01; cup.ice.material.uniforms.uShow.value = ice > .99 ? 1 : ice; cup.mug.material.uniforms.uRime.value = ice * .7;
+  cup.arm.visible = reach < .995; if (cup.arm.visible) { const k = PEOPLE[[1, 4, 9].find(i => sillLamps[i].lit) ?? indoors()[0]].coat; cup.arm.geometry = cup.sleeve[k] ||= armGeo(k); cup.arm.position.set(1.50 + off, .638 + up, .2); }
+  if (hot && (reach < .25 || c > 3.6) && Math.random() < .26) FX(cup.g.position.x + rand(-.025, .025), .765 + up, .2 + rand(-.02, .02), rand(-.16, .04), rand(.45, .95), -.06, rand(1.6, 2.6), rand(.03, .055), 1, -.02);
+  if (c > 3.55 && !cup.rang) { cup.rang = true; AU.S.clink(); }
+  pu.uFog.value.set(c < 0 ? 0 : sstep(3.8, 6, c) * (1 - sstep(14, 18, c)), mode === 'play' || mode === 'paused' ? breath * sstep(.36, .85, world.danger) : 0);
+  pu.uFolk.value.set(Math.min(10, indoors().length), mode === 'won' && indoors().length ? sstep(.6, 2.8, modeT) : 0);
 }
 function tick(dt) {                                                        // everything that moves, once per frame
   const w = mode === 'paused' ? 0 : dt, N = world.N, sunup = mode === 'dawn' || mode === 'end'; time += w; modeT += dt; U.uT.value = time;

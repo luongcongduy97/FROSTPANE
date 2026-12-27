@@ -2,7 +2,7 @@
 
 > Tài liệu này tiết lộ toàn bộ cốt truyện, kể cả cú twist.
 >
-> **Gói A (chữ) đã có trong game.** Gói B và C chưa làm. `story.md` liệt kê đúng những gì game đang hiện. Chữ hiện trong game giữ tiếng Anh, kèm nghĩa tiếng Việt.
+> **Gói A (chữ) và gói B (đồ vật, Hollow) đã có trong game.** Gói C (đoạn kết) chưa làm. `story.md` liệt kê đúng những gì game đang hiện. Chữ hiện trong game giữ tiếng Anh, kèm nghĩa tiếng Việt.
 
 ## 1. Bản hiện tại: có gì, thiếu gì
 
@@ -123,7 +123,9 @@ Số trong câu này tính theo số người đã vào nhà: người chơi lu�
 
 **Thẻ đóng:** *"Night one is over. The storm is not."* (giữ nguyên)
 
-#### Xen giữa: tách trà (khoảng 12 giây, bấm để bỏ qua)
+#### Xen giữa: tách trà
+
+*Trong game, cảnh này diễn ra ngay trên thẻ đóng đêm nên không làm game dài thêm. Bấm nút là bỏ qua.*
 
 Kính phủ sương. Ánh lò phía sau in lên kính bóng của những người vừa được cứu. Họ không quây quanh lò. **Họ đứng thành hàng sau lưng bạn và nhìn bạn.** Một bàn tay đặt tách trà nóng xuống góc phải bậu cửa. Hơi nước bám lên kính, và trong vệt mờ đó hiện ra một nét vẽ ngón tay, thấp, ngang tầm một đứa trẻ: một ngôi nhà, một cửa sổ to, trong cửa sổ có một người đang giơ tay vẫy. Hơi nước tan, hình vẽ mất.
 
@@ -135,7 +137,7 @@ Kính phủ sương. Ánh lò phía sau in lên kính bóng của những ngư�
 
 **Cảnh.** Có hai khúc củi thay vì một. Tách trà vẫn đầy, không còn bốc hơi.
 
-**Hollow thứ nhất (giây thứ 6).** Rất cao, trắng toát. Nếu giữ nó trong tầm mắt đủ ba giây, sương trên cổ nó tan và lộ ra một vệt **khăn màu cam**. Trong ống tay dài có một thanh mảnh và thẳng: cây vĩ đàn. Tiếng thở của nó, nghe kỹ, là bốn nốt của bản nhạc nền.
+**Hollow thứ nhất (giây thứ 6).** Rất cao, trắng toát. Nếu nhìn nó đủ ba giây, cộng dồn trong đêm, sương trên cổ nó tan và lộ ra một vệt **khăn màu cam**. Trong ống tay dài có một thanh mảnh và thẳng: cây vĩ đàn. Tiếng thở của nó, nghe kỹ, là bốn nốt của bản nhạc nền.
 
 **Hollow thứ hai (giây thứ 52).** Nó **nhỏ**, chỉ bằng hai phần ba con kia. Nhìn đủ ba giây thì một bàn tay hiện màu: **găng len đỏ**. Trước khi lùi đi, nó giơ bàn tay đó lên.
 
@@ -385,22 +387,15 @@ Lần thua nào cũng hé thêm một chút. Người chơi giỏi không mất 
 
 Chia ba gói, mỗi gói chạy được độc lập.
 
-**Gói A, chỉ có chữ. Đã xong.** Tám câu thoại, hai thẻ, tên người thứ mười sáu, một dòng kết, ba dòng thua, giờ trên thẻ đêm một, "1 of 1" và tám mẩu tiếng sau lưng. Hai mẩu còn lại phải chờ:
+**Gói A, chỉ có chữ. Đã xong.** Tám câu thoại, hai thẻ, tên người thứ mười sáu, một dòng kết, ba dòng thua, giờ trên thẻ đêm một, "1 of 1" và tám mẩu tiếng sau lưng. Mẩu *"Why are those three dark?"* đã thêm cùng gói B. Mẩu *"Should we wake them?"* thuộc đoạn "Chín phút", gói C.
 
-- *"Why are those three dark?"* cần ba cây đèn cũ, thuộc gói B.
-- *"Should we wake them?"* thuộc đoạn "Chín phút", gói C.
+**Gói B, đồ vật và Hollow. Đã xong.** Gồm mọi đồ vật trong cột "Để lại", ba cây đèn cũ, ba cọc gỗ, chấm sáng trong rừng, ba Hollow khác nhau, hình vẽ trên kính, tách trà và hàng bóng người trên thẻ đóng đêm. Những điểm khác với bản thảo:
 
-Thêm chúng vào `MURMURS` khi có cảnh.
-
-**Gói B, đồ vật và Hollow.**
-
-- Ba cây đèn cũ: mười sáu đèn hiện chiếm bậu cửa từ x = -1,47 đến khoảng 1,12, tách trà ở 1,44. Còn chỗ ở bên trái, từ -2,0 đến -1,65, phía lò.
-- Tách trà đã có sẵn trong cảnh, chỉ thêm hơi nước và lớp băng.
-- Hollow nhỏ: `o.k` đã là hệ số cỡ, nhưng hiện bị ghi đè mỗi khung hình nên cần nhân thêm một hệ số riêng.
-- Cọc gỗ: Hollow hiện xuất hiện ở chỗ ngẫu nhiên, mỗi lần một bên dốc, và gần dần về cuối đêm. Giữ nguyên khoảng cách để không đổi độ khó, chỉ cố định hướng của từng con theo cọc của nó.
-- Vệt màu: đếm số giây `o.seen` liên tục, đưa vào shader.
-- Khăn của Odd và Ada hiện **cùng một mã màu** (`0xe0b34c`). Phải đổi khăn của Odd, nếu không Hollow khăn vàng sẽ chỉ nhầm người.
-- `graphic.md` quy định bên ngoài không dùng màu ấm cho Hollow. Ba vệt màu cố ý phá luật đó, nên giữ chúng nhỏ và xỉn.
+- Ba giây nhìn Hollow được cộng dồn trong đêm. Đòi ba giây liên tục thì người chơi giỏi không bao giờ thấy màu, vì họ đẩy nó lui quá nhanh.
+- Hàng đèn trên bậu cửa dời sang phải 0,15 m để chừa chỗ cho ba cây đèn cũ, tách trà dời sang 1,50.
+- Khăn của Odd, Runa và Emil đổi màu để cam, đỏ, vàng chỉ trỏ đúng một người.
+- Con cừu nằm ở đầu phải bậu cửa, vì gầm bậu cửa nằm ngoài khung hình.
+- Độ khó không đổi khi chạy người chơi mô phỏng trên bản trước và bản sau.
 
 **Gói C, đoạn kết.**
 
@@ -415,4 +410,4 @@ Thêm chúng vào `MURMURS` khi có cảnh.
 
 1. **Hollow nhỏ là một đứa trẻ.** Đây là chi tiết nặng nhất. Nó chỉ được gợi qua cỡ người và chiếc găng, nhưng ai để ý sẽ hiểu. Muốn nhẹ hơn: đổi thành người học việc của Bram, cao bằng người lớn, đeo tạp dề bột mì.
 2. **Vì sao đèn tắt chiều hôm đó.** Kịch bản để ngỏ: hết củi, kiệt sức, hay người canh đã thôi muốn thắp. Tôi đề nghị giữ mơ hồ và không thêm gợi ý nào nghiêng về khả năng cuối.
-3. **Độ dài.** Game đang khoảng sáu phút. Hai đoạn xen giữa và phần kết sẽ làm nó dài hơn. Nếu bản nộp jam cần ngắn, bỏ hai đoạn xen giữa trước và chuyển hình vẽ trên kính sang đêm hai.
+3. **Độ dài.** Game đang khoảng sáu phút. Hai đoạn xen giữa đã gộp vào thẻ đóng đêm nên không tốn thêm thời gian. Chỉ còn phần kết sẽ làm game dài hơn.

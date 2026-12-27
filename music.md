@@ -51,6 +51,9 @@ Tempo 63 bpm, 4/4, D minor (natural), resolving to D major at dawn.
 | Footsteps in snow | two short crunchy noise bursts, panned by position | traveller walking while seen |
 | Arrival chime | rising D-F#-A-D bell figure, then two wooden knocks and a latch | traveller arrives |
 | Hollow warning | breathy formant tone that bends down a semitone, panned by position | a Hollow passes 11 m, at most every 7 s |
+| Humming | the first four notes of the theme, an octave down, breathed | after the warning, when it is the first Hollow |
+| Lamb | seven short falling saw notes through a band-pass | once on night 2, Jory's lamb and the small Hollow both in sight |
+| Mug set down | three high sine partials and a soft knock | closing cards of nights 1 and 2 |
 | Hollow caught | one faint high glass note | a Hollow comes into sight |
 | Heartbeat | paired low sine thumps | a Hollow within 5 m |
 | Hollow leaves | reversed bell swell | pushed back into the trees |

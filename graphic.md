@@ -21,7 +21,7 @@ Cold outside, warm inside, and a sheet of ice between them that is the most beau
 | Cabin wood, dark / lit | `#2a160c` / `#8a5230` |
 | Text | `#f4ead8` |
 
-Amber means safe, people and warmth. Pale cyan-white means the Hollow. Neither colour is used for anything else outside.
+Amber means safe, people and warmth. Pale cyan-white means the Hollow. Neither colour is used for anything else outside, with one deliberate exception: a small patch of orange, red or yellow wool that shows on each Hollow once it has been looked at. No traveller but the one it belongs with wears that colour.
 
 ## Frame layout
 
@@ -59,6 +59,12 @@ Resolution scales down automatically if the frame rate drops.
 
 Each of the sixteen travellers has their own coat, scarf, height, hat and load: a postman's satchel, a basket of loaves, a fiddle case, a lamb, map tubes, a bell, a box of puppets. The last one, who knocks, carries rope and an ice axe.
 
+The three Hollow share one body and differ in what they carry: an orange scarf and a bow; a single red mitten on a figure two thirds the size; broad shoulders, a yellow scarf and a turn of rope. Until they thaw these parts are the same ice as the rest.
+
+## Props
+
+Everything on and around the sill is built from the same simple parts as the figures. Props fade in through a noise dither, can be covered in rime, and have their light softened so that the lanterns behind do not burn them out. The map and the finger drawing on the glass are painted on small canvases at start-up. The row of shadows on the closing cards is drawn in the pane shader.
+
 ## Effects
 
 - **Snowfall** in three depths: fine distant snow, mid flakes, large soft flakes close to the glass. All of it leans with the wind.
@@ -77,7 +83,7 @@ Each of the sixteen travellers has their own coat, scarf, height, hat and load: 
 ## Interface
 
 - Serif type from the system (Iowan / Palatino / Georgia), warm off-white, generous spacing. No boxes over the window.
-- **On the sill:** one small lantern per traveller, grey until they arrive. This is the score. Five on night 1, ten on night 2, sixteen on night 3, and the lit ones stay lit and warm the wood.
+- **On the sill:** three old lanterns under rime at the left end, which are not part of the score. Then one small lantern per traveller, grey until they arrive. This is the score. Five on night 1, ten on night 2, sixteen on night 3, and the lit ones stay lit and warm the wood.
 - **Along the front of the sill:** the line each traveller says at the door, and in dim italics what the people indoors say to each other.
 - **Top centre:** a thin line with a moon that crosses it as the night passes.
 - **Bottom left:** remaining logs, with the Space key. **Bottom right:** sound and fullscreen.
