@@ -29,12 +29,13 @@ One fixed view from inside the cabin. The window fills about four fifths of the 
 
 ## Render order
 
-1. **Outside**: sky, mountains, slope, trees, figures and snowfall into an off-screen HDR image.
-2. **Blur**: that image reduced and blurred at two sizes, for light passing through ice.
-3. **Cabin and pane**: the wall, frame, sill, scraper and ice chips. The pane shader bends, blurs and lights the outside image.
-4. **Finish**: bloom, filmic tone curve, vignette and fine grain.
+1. **Maps**: footprints pressed into the snow, two shadow maps seen from the moon (what stands still, what walks), and the water on the glass.
+2. **Outside**: sky, mountains, slope, trees, figures and snowfall into an off-screen HDR image.
+3. **Blur and shafts**: that image reduced and blurred at two sizes, for light passing through ice, and its bright parts smeared away from the moon or the sun.
+4. **Cabin and pane**: the wall, frame, sill, scraper and ice chips. The pane shader bends, blurs and lights the outside image.
+5. **Finish**: a six-step bloom, filmic tone curve that keeps some hue in the highlights, slight colour fringes in the corners, vignette and grain. When the picture is drawn smaller than the screen it is sharpened, never past its neighbours.
 
-Resolution scales down automatically if the frame rate drops.
+If the frame rate drops, resolution goes down and with it the shadow size, the amount of snow and the edge smoothing.
 
 ## Frost (the centrepiece)
 
@@ -44,7 +45,11 @@ Resolution scales down automatically if the frame rate drops.
 
 **Light.** Ridges get normals from the height map. Stove light rakes across them in amber from the lower left, and the outside glows through in blue. Small facets glint as the view moves. Behind ice the outside is blurred in two steps, and the crystals scatter what shines through: a lantern becomes one round amber bloom, a Hollow becomes a pair of cold smudges. They can be told apart by shape as well as colour, so the player always knows where to scrape.
 
+Every ridge throws a small shadow away from the stove, splits colours a little, and the growing edge shimmers.
+
 **Scraped edges** pile up a bright rim of broken ice. **Freshly cleared glass** is wet, with fine streaks and beads that dry in a few seconds. **Melting** peels the glaze off first, so for a moment only the bare stems hang on the glass.
+
+**Outside the glass** the same feather ice, folded over the edge, creeps onto the wooden frame.
 
 ## How the models are made
 
@@ -72,6 +77,19 @@ Each of the sixteen travellers has their own coat, scarf, height, hat, hair, fac
 
 The three Hollow share one body and differ in what they carry: an orange scarf and a bow; a single red mitten on a figure two thirds the size; broad shoulders, a yellow scarf and a turn of rope. Until they thaw these parts are the same ice as the rest. Near the window their arms swing up from the shoulder, while hands, bow and rope go on hanging from the wrist. Travellers' mittens take a dull shade of their own coat, so that no red or orange hand gives a false clue.
 
+## Things that move by their own weight
+
+Nothing here changes the rules of the game; it only follows them.
+
+- **Springs.** One small solver, stable at any frame rate, drives lean, head turns, the raised lantern, the scraper, the camera and everything that rattles.
+- **Travellers.** The lantern is a pendulum hung from the hand, and its light and the carrier's shadow go where it swings. The scarf is a short rope of five knots pushed by the wind and held off the coat. Knees fold, hems give way, packs sway as one piece, heads turn to the window or to a Hollow that comes too near. Breath hangs in the air and boots kick up powder.
+- **The Hollow.** The robe trails behind every move, cracks inside the ice slide against its surface, the eyes blink. Caught, it flinches and rime flies off. Gone, it falls apart into a pillar of snow. It casts no shadow until it has been looked at long enough to thaw.
+- **Wind.** One wave of gusts crosses the slope. Trees, drifting snow, coats, scarves and lanterns all read the same wave, and a loaded bough may drop its snow.
+- **Water.** Drops cling until they are heavy, then run, drink what they meet, leave beads behind and freeze where they touch frost.
+- **Ice.** Chips tumble, ring on the wood, knock against the lanterns, come to rest and melt. Shavings gather in a drift at the foot of the pane, slide when too steep and shrink in the heat. The blade carries a curl of ice until it is lifted.
+- **The room.** A knock, a gust or a fresh log sets lanterns, mug and keepsakes rattling, the watch and the fiddle swinging, and the flames leaning.
+- `prefers-reduced-motion` turns camera movement and interface animation almost off.
+
 ## Props
 
 Everything on and around the sill is built with the same kit as the figures. Props fade in through a noise dither, can be covered in rime, and have their light softened so that the lanterns behind do not burn them out. The map and the finger drawing on the glass are painted on small canvases at start-up. The row of shadows on the closing cards is drawn in the pane shader.
@@ -84,14 +102,18 @@ Everything on and around the sill is built with the same kit as the figures. Pro
 
 ## Effects
 
-- **Snowfall** in three depths: fine distant snow, mid flakes, large soft flakes close to the glass. All of it leans with the wind.
+- **Moonlight**: long soft shadows, sharp where they start and blurred with distance; crystals in the crust that glint; a ring of ice light round the moon.
+- **Mountains**: a worn height field walked through by rays once at start-up and kept as a picture with moonlight, sunlight, snow and distance.
+- **Northern lights** on night two and behind the title, green to violet, always above the trees so that they are never mistaken for a Hollow.
+- **Snowfall** in three depths: fine distant snow, mid flakes, large soft flakes close to the glass, blurred as a lens would. Flakes are clumps, stars or pellets; they glide from side to side and turn over as they fall, and some stick to clear glass until they melt.
 - **Blizzard veils**: drifting sheets of snow haze between depth layers.
 - **Ice shavings**: chips and powder thrown off the blade, falling past the sill.
-- **Footprints** behind every traveller, filled in by the snow after about 25 s.
+- **Footprints** pressed into the snow with a raised rim, filled in after about 25 s. In the morning they stay. Where a Hollow slid, the snow is glazed.
 - **Gusts**: snow streaks across one third of the glass before it freezes.
 - **Breath**: a soft bloom of condensation low on the pane, faster when a Hollow is near.
 - **Hollow warning**: a cold pulse in the ice around it and frost creeping onto the wooden frame.
-- **Stove**: amber light surges through the cabin and embers drift up.
+- **Stove**: amber light surges through the cabin, embers swirl up, the air over the fire shimmers, and ice falls from the glass.
+- **Flames** in every lit lantern, mirrored in the clear glass behind them, and dust drifting in the firelight.
 - **Lost night**: crystals race out from where the Hollow stands until the pane is white.
 - **Night cards**: frost closes over the whole window behind the text.
 - **Each night has its own light**: a violet dusk, a clear deep blue, then a darker and thicker storm.
