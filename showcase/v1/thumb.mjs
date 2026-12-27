@@ -1,0 +1,4 @@
+// The YouTube thumbnail: one frame of the first shot with its words. node thumb.mjs [frame]
+import path from 'node:path'; import { execFileSync } from 'node:child_process'; import { HERE, } from './kit.mjs';
+const n = process.argv[2] || 46, f = [`[0:v]select=eq(n\\,${n}),setpts=0,eq=contrast=1.12:saturation=1.22:brightness=.01,unsharp=5:5:.5,vignette=PI/5[p];[1:v]select=eq(n\\,0),setpts=0[t];[p][t]overlay=format=auto,format=rgb24`], inp = ['-i', path.join(HERE, 'clips/T00.mp4'), '-i', path.join(HERE, 'text/T00.mov')], ff = a => execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...a], { stdio: 'inherit' });
+ff([...inp, '-filter_complex', f + '[o]', '-map', '[o]', '-frames:v', '1', path.join(HERE, 'thumbnail.png')]); ff(['-i', path.join(HERE, 'thumbnail.png'), '-vf', 'scale=1280:720:flags=lanczos', '-q:v', '2', path.join(HERE, 'thumbnail.jpg')]);

@@ -1,0 +1,10 @@
+// Joins picture, words and music. node render.mjs [--out trailer.mp4] [--crf 18]
+import fs from 'node:fs'; import path from 'node:path'; import { execFileSync } from 'node:child_process'; import { HERE } from './kit.mjs'; import { timeline, FPS } from './shots.mjs';
+const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i < 0 ? d : process.argv[i + 1]; }, out = path.resolve(HERE, arg('out', 'frostpane-trailer.mp4')), { list, total } = timeline(), dir = path.join(HERE, 'clips');
+const count = f => +execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v', '-count_packets', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', f], { encoding: 'utf8' }).trim().replace(/,$/, '');
+for (const s of list) for (const f of [path.join(dir, s.id + '.mp4'), path.join(HERE, 'text', s.id + '.mov')]) { if (!fs.existsSync(f)) throw new Error('missing ' + f); const n = count(f); if (n !== s.frames) throw new Error(`${f}: ${n} frames, wanted ${s.frames}`); }
+const lst = (name, f) => { const p = path.join(dir, name); fs.writeFileSync(p, list.map(s => `file '${f(s)}'`).join('\n')); return p; }, A = lst('picture.txt', s => path.join(dir, s.id + '.mp4')), T = lst('words.txt', s => path.join(HERE, 'text', s.id + '.mov'));
+execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', A, '-f', 'concat', '-safe', '0', '-i', T, '-i', path.join(HERE, 'music.wav'),
+  '-filter_complex', `[0:v]setpts=N/${FPS}/TB,eq=contrast=1.05:saturation=1.07,vignette=PI/7:mode=forward[p];[1:v]setpts=N/${FPS}/TB[t];[p][t]overlay=format=auto,format=yuv420p[v]`, '-map', '[v]', '-map', '2:a', '-r', FPS, '-frames:v', list.at(-1).f0 + list.at(-1).frames,
+  '-c:v', 'libx264', '-preset', 'medium', '-crf', arg('crf', '18'), '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-g', FPS * 2, '-c:a', 'aac', '-b:a', '256k', '-t', total.toFixed(3), '-movflags', '+faststart', out], { stdio: 'inherit' });
+console.log(path.basename(out), (fs.statSync(out).size / 1e6).toFixed(1) + ' MB', total.toFixed(2) + 's');
