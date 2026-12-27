@@ -1,68 +1,104 @@
 # FROSTPANE: music and sound
 
-Everything is synthesised at run time with the Web Audio API. There are no audio files. The audio context starts on the first click.
+Everything is synthesised by the game itself. There are no audio files.
+
+The instruments are computed once, from physics, when the page opens: about 130 short recordings, 80 MB in memory, 3 to 5 seconds of work in a background worker, so the picture never waits for it. Where workers are blocked, the same work is done in small pieces between frames. The audio context starts on the first click or key.
+
+The code is in two parts of `index.html`: *sound, part one* (`forge`, the instruments) and *sound, part two* (`AU`, the room, the player and the music).
+
+## Aims
+
+1. **Nothing hurts.** The most-heard sounds, the scraper and the wind, have most of their energy below 3 kHz. Nothing in the game is a steady whistle.
+2. **Nothing repeats exactly.** Every frequent sound has 3 to 8 takes. The same take never comes twice in a row, and pitch and loudness drift a little each time.
+3. **Everything is in one key.** The wind in the chimney finds A, D and E. The arrival chime picks notes that fit the chord playing at that moment.
+4. **There is room.** The music has whole sections with almost no notes. When a Hollow is near, the storm drops back so that it can be heard.
+5. **Every sound says something:** which side, how far, how much frost is left on the glass.
 
 ## Signal path
 
-`voices -> group gain (music / effects / ambience) -> master gain -> soft limiter -> output`
+`voices -> music / tension / effects / ambience -> pause filter -> 30 Hz high-pass, soft treble shelf -> glue 2:1 -> limiter -> soft corner -> volume`
 
-- A shared reverb is built from a generated impulse: 2.8 s of decaying noise with a low-pass that closes over time, for a "small wooden room, big mountain outside" sound.
-- Footsteps outside go through a low-pass that opens as more glass is clear. A frosted window also muffles the world.
-- Volume and mute are saved between visits. Audio pauses when the tab is hidden.
+- **Two rooms**, both computed: a small one made of logs (0.5 s, with early reflections) and a large one for the music (3.6 s, the treble dies first). Outdoor sounds reach the large room 0.11 s late and darker, which makes it the pass.
+- **The glass.** Outdoor sounds go through a low-pass that opens as more glass is clear. In the scene seen from outside there is no glass, no stove, and the wind is at full width.
+- **Stepping back.** The music dips for an arrival and for a Hollow's breath, then returns.
+- **Pause** closes a 480 Hz low-pass over everything but the menu sounds.
+- **Loudness** at the default volume, measured on simulated play: title -23 LUFS, nights -20 to -22, peaks under -7 dBFS. Volume comes last in the chain, so quiet settings keep the same balance. Volume and mute are saved between visits. Audio stops when the tab is hidden.
+
+## Instruments
+
+| Instrument | How it is made |
+|---|---|
+| Felt piano | stiff-string partials, two strings a hair apart, a quick first decay and a slow second one, a soft felt thump. 13 pitches; softer notes are also darker |
+| Glass | the vibration modes of a wine glass (1 : 2.32 : 4.25 : 6.63) with a slow beat. 5 pitches |
+| Plucked fiddle | the same string, plucked nearer the end, through the resonances of a violin body. 5 pitches |
+| Bowed fiddle | a buzz that glides from note to note through the same body, with bow noise, and vibrato that comes in late |
+| Strings, choir, low string | each harmonic is a smear as wide as the players disagree, with one player in the middle who holds the note. Turned into endless loops with no seam |
+| Drum | a low skin tuned to D |
 
 ## Music
 
-Tempo 63 bpm, 4/4, D minor (natural), resolving to D major at dawn.
+63 bpm, 4/4, D minor, resolving to D major at dawn.
 
-**Theme.** An eight-bar phrase on a glassy bell. It stops one note short of home every time it plays. The last note is held back until dawn.
+**Theme (A).** Eight bars. It stops one note short of home every time. The last note is held back until dawn.
 
-`D5 . A4 . | F5 . E5 . | C5 . A4 . | G4 . . . | D5 . A4 . | F5 . G5 . | E5 . . C#5 | . . . .` and at dawn, in the major key, it reaches `D5`
+`D5 . A4 . | F5 . E5 . | C5 . A4 . | G4 . . . | D5 . A4 . | F5 . G5 . | E5 . . C#5 | . . . .`
 
-**Dawn theme:** `D5 . A4 . | F#5 . E5 . | D5 . B4 . | G4 . A4 B4 | C#5 . E5 . | A5 . G5 . | F#5 . E5 C#5 | D5 . . .`
+Chords: `Dm9 | Bbmaj7 | Fmaj7 | A7sus4, A7`
 
-**Chords, one per two bars:** `Dm(add9) | Bbmaj7 | Fmaj7 | A7sus4`. At dawn: `D(add9) | G | A | D`.
+**Second theme (B).** `Bb4 . A4 . | G4 . . . | A4 . F4 . | E4 . F4 . | G4 . Bb4 . | D5 . C5 . | A4 . . G4 | A4 . . .` over `Gm | Dm/F | Ebmaj7 | A7`. It does not reach home either.
 
-| Layer | How it is made | When it plays |
+**Rest (c).** Eight bars of chords over a low D, a few piano notes, now and then one note of glass.
+
+**Dawn (D).** `D5 . A4 . | F#5 . E5 . | D5 . B4 . | G4 . A4 B4 | C#5 . E5 . | A5 . G5 . | F#5 . E5 C#5 | D5 . . .` with a bass that walks: `D | D/F# | G | Em7 | A/C# | A7 | Bm7 A7 | D`. The bar before the last slows down a little.
+
+| Where | Order | What plays |
 |---|---|---|
-| Bell | two sine partials (1 : 2.76) with a fast attack and long decay, into reverb | always; most notes the first time round, about 60% after that, so it stays sparse |
-| Pad | two detuned triangle voices per chord note through a slow low-pass | always, quiet |
-| Low drone | sine D2 and its fifth, slow tremolo | from night 2, louder with danger |
-| Pulse | soft muted thump on beats 1 and 3, every beat above 0.6, off-beats above 0.75 | danger above 0.35 |
-| Shiver | high, narrow band-passed saw cluster (E6, F6) with fast tremolo | danger above 0.6 |
+| Title, night 1 | A c B c | felt piano, glass, strings |
+| Night 2 | A c A B | less glass. Once Sunniva is indoors she plucks the theme along, an octave lower, from inside the room |
+| Night 3 | c A B A | starts almost empty, no glass on the melody, thinner left hand |
+| Nine minutes to the door | nothing | the music stops when the watch starts to run |
+| Dawn | D, then rest, S, rest, E, rest | the theme builds, and its last note is bowed. In S the fiddle, which has its bow back, plays the whole theme alone. E is the quiet version |
 
-**Danger** runs from 0 to 1: distance of the closest Hollow, with a little added on nights 2 and 3 while the glass is almost fully frozen. It is smoothed over about a second so the music swells rather than switches.
+The left hand is improvised from the chord within limits, so no two rounds are the same. The first four notes of the theme always play, because a Hollow hums them.
 
-**Losing** cuts all layers to a single low-passed D minor chord that falls a semitone.
+**Danger** runs from 0 to 1: distance of the closest Hollow, with a little added on nights 2 and 3 while the glass is almost fully frozen. It is smoothed over about a second.
 
-**Dawn** moves everything to D major and plays the full theme once, ending on the note that was missing all night, with a small rising chord under it.
+| Danger | What happens |
+|---|---|
+| rising from 0 | a low string swells, the storm drops back by up to a third |
+| from 0.25 | piano notes fall away |
+| above 0.35 | drum on beats 1 and 3; every beat above 0.6; off-beats above 0.75 |
+| above 0.5 | a section trembles on A and B flat, low and dark, not shrill |
 
-**The ending.** The music stops when the watch starts to run and stays away until morning. The dawn theme then plays once, and its last note, the one missing all night, is joined by a bowed string: two detuned saws through a soft low-pass, with vibrato that comes in late.
+**The one who knocks** gets the only major chord before morning.
 
 ## Sound effects
 
 | Sound | How it is made | When it plays |
 |---|---|---|
-| Scrape | looping noise through three band-passes (about 0.6, 2 and 5 kHz) with a rough flutter below 50 Hz; level and pitch follow mouse speed, and the amount of frost under the blade sets the loudness | while scraping |
-| Clean glass squeak | short sine glides from about 2 kHz, very quiet | blade moving over clear glass |
-| Ice crack | 3 to 6 random clicks (short noise bursts through resonant band-passes) plus a low thud | start of a night, then every 5 to 12 s, more often in danger |
-| Wind | brown noise through a wandering band-pass, with a thin whistle in strong wind | always, louder each night, almost still at dawn |
-| Gust | wind swell with a rising whistle (resonant band-pass 400 to 1100 Hz) and ice ticking on the glass, panned to the side it hits | 1.2 s before and during a gust |
-| Stove crackle | random filtered noise ticks with a warm low rumble | always, quiet |
-| Stoke | rumble swell, burst of crackles, soft "whoomph" | Space |
-| Melt drips | short falling sine drops | after a stoke, and at dawn |
-| Footsteps in snow | two short crunchy noise bursts, panned by position | traveller walking while seen |
-| Arrival chime | rising D-F#-A-D bell figure, then two wooden knocks and a latch | traveller arrives |
-| Hollow warning | breathy formant tone that bends down a semitone, panned by position | a Hollow passes 11 m, at most every 7 s |
-| Humming | the first four notes of the theme, an octave down, breathed | after the warning, when it is the first Hollow |
-| Lamb | seven short falling saw notes through a band-pass | once on night 2, Jory's lamb and the small Hollow both in sight |
-| Mug set down | three high sine partials and a soft knock | closing cards of nights 1 and 2 |
-| Hollow caught | one faint high glass note | a Hollow comes into sight |
-| Heartbeat | paired low sine thumps | a Hollow within 5 m |
-| Hollow leaves | reversed bell swell | pushed back into the trees |
-| Watch | two very short band-passed ticks | once a second through the nine seconds of black, at the end of night 3 |
-| Far bell | four partials through a low-pass, the last three cut short | in the same black, faster and faster until it stops |
-| Slide | brown noise swelling from 60 to 210 Hz with a falling sine | in the same black |
-| Three knocks | low falling sines with a wooden burst | end of the black, and at the door until it is opened |
-| Latch | two clicks and a thud | the door opens, and closes |
-| Lost night | fast crackle over the whole stereo field, then near silence | a Hollow reaches the window |
-| UI hover / click | short soft wooden tick / tick with a bell partial | menus |
+| Scrape | thousands of tiny fractures plus a blade that skips. Loudness follows the frost under the blade; speed opens the tone and raises the pitch a little | while scraping |
+| Bite | a short crunch and a knock of the handle | the blade meets frost at the start of a stroke |
+| Bare glass | soft rubbing, and rarely a small squeak at 500 to 900 Hz | blade over clear glass |
+| Wind | seamless stereo noise in two layers, three tuned notes in the chimney, dry snow on the pane | always, more each night, almost still at dawn |
+| Gust | heard coming for 1.2 s, then it leans on the wall and throws ice | with each gust, and when the door opens |
+| Pane | a few ticks that hurry, and the glass answers | start of a night, then every 6 to 13 s, more often in danger |
+| Far ice | a falling call: long sheets of ice carry high notes faster than low ones | nights 2 and 3, every 20 to 46 s |
+| Stove | rumble that licks, embers, single pops | always, indoors |
+| Stoke | a log lands, embers fly, the fire takes a breath | Space |
+| Footsteps | the crust breaks, the snow packs and creaks, the toe follows. 8 takes, panned, darker when far | travellers, the line of four, your own steps outside, and the people leaving in the morning |
+| Arrival | four notes that fit the chord, two knocks, latch, door | traveller arrives |
+| Cabin | logs creaking under snow; with people indoors, a floorboard, a spoon, a sleeve | nights, more with more people |
+| Lanterns | small glass and brass | whenever a knock or a gust shakes the sill |
+| Hollow breath | a slow breath with two low voices a semitone apart | a Hollow passes 11 m, at most every 7 s |
+| Humming | the first four notes of the theme, mouth closed | after the breath, when it is the first Hollow, and when it joins the line |
+| Lamb | a shaking voice through a small throat | once on night 2 |
+| Hollow caught / leaves | one faint glass note / glass played backwards and a puff of snow | a Hollow comes into sight / is pushed back |
+| Heartbeat | two low beats with enough body for small speakers | a Hollow within 5 m |
+| Watch | the wood it hangs on, more than the metal | once a second through the nine seconds of black |
+| Far bell | a church bell with its minor third, a valley away, the last three strokes cut short | in the same black |
+| Slide | a slope that goes, and then nothing at all | in the same black |
+| Three knocks, latch | the modes of a heavy door; iron, then wood | end of the black, and at the door |
+| Lost night | frost taking the pane, one drum, a D minor chord that sinks a semitone | a Hollow reaches the window |
+| Drops, ice chips, falling snow | a bubble rising in pitch; ice on wood; a soft thump | melting, scraping, trees letting go |
+| Morning birds | two or three whistled notes, far off | dawn |
+| Menus | soft wood; a press also touches one glass note in key | hover, click |
