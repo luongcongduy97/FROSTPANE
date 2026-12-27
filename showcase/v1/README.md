@@ -15,6 +15,7 @@ A music-only YouTube trailer (English on screen), filmed live from the game fram
 | `titles.mjs` | the words, and the cuts between shots (black, eyelids, ice, white) |
 | `music.mjs` | the score, played on the instruments the game builds for itself |
 | `thumb.mjs`, `render.mjs` | thumbnail, final join |
+| `itch.mjs`, `itch/` | cover (630x500) and five screenshots for the itch.io page |
 | `fonts/` | TeX Gyre Pagella, a free relative of the game's Palatino (GUST Font License) |
 
 ## Make it again
