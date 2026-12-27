@@ -28,7 +28,7 @@ node capture.mjs                # films everything into clips/ (about 45 minutes
 node music.mjs
 node titles.mjs
 node thumb.mjs
-node render.mjs
+node render.mjs --preset slow
 ```
 
 Film or preview single shots with `--only S03,S09`. `--preview --only S16 --frame 45` gives one full-size still.
