@@ -65,6 +65,12 @@ The three Hollow share one body and differ in what they carry: an orange scarf a
 
 Everything on and around the sill is built from the same simple parts as the figures. Props fade in through a noise dither, can be covered in rime, and have their light softened so that the lanterns behind do not burn them out. The map and the finger drawing on the glass are painted on small canvases at start-up. The row of shadows on the closing cards is drawn in the pane shader.
 
+## The ending
+
+- **Eyelids and white-out** are two values in the last pass.
+- **From outside:** the same slope, trees, snow and travellers seen from the tree line, with a second sky, the outside of the cabin and more ground behind it. These are only drawn in this scene. The window there reads the same frost grid as the pane, so a stroke recorded on night one can be played back into it. The light on the snow follows how much of it is clear.
+- **Morning:** the camera leaves its place for the first time and looks along the sill. Sixteen travellers' views are kept ready for the two crowd scenes.
+
 ## Effects
 
 - **Snowfall** in three depths: fine distant snow, mid flakes, large soft flakes close to the glass. All of it leans with the wind.
@@ -78,7 +84,7 @@ Everything on and around the sill is built from the same simple parts as the fig
 - **Lost night**: crystals race out from where the Hollow stands until the pane is white.
 - **Night cards**: frost closes over the whole window behind the text.
 - **Each night has its own light**: a violet dusk, a clear deep blue, then a darker and thicker storm.
-- **Dawn**: the sun rises over the pines, the snow turns rose and violet, the frost lets go of the glass, and the Hollow scatter into snow.
+- **Dawn**: the sun rises over the pines, the snow turns rose and violet, and the frost lets go of the glass.
 
 ## Interface
 

@@ -1,6 +1,6 @@
 # FROSTPANE: gameplay
 
-Desktop only: mouse and keyboard, about 6 minutes, three nights.
+Desktop only: mouse and keyboard, about 9 minutes: three nights and an ending.
 
 ## The rule
 
@@ -51,9 +51,9 @@ Figures behind frost are not invisible. Lantern light and pale eyes still bleed 
 | Length | 110 s | 120 s | 130 s |
 | Frost edge speed | 0.078 m/s | 0.094 m/s | 0.106 m/s |
 | Clear time after a scrape | 2.5 s | 2.0 s | 1.7 s |
-| Travellers | 5 | 5 | 6 |
+| Travellers | 5 | 5 | 5, and one more after the night |
 | Most on the slope at once | 2 | 2 | 3 |
-| Seconds between travellers | 19 | 21 | 18 |
+| Seconds between travellers | 19 | 21 | 22 |
 | Hollow, and when each may first appear | none | 2: at 6 s and 52 s | 3: at 5 s, 26 s and 66 s |
 | Hollow speed while hidden | - | 1.4 m/s | 1.65 m/s |
 | Hollow appear this far out, start to end of night | - | 23 m to 14.5 m | 22 m to 12.5 m |
@@ -93,7 +93,8 @@ A gust is announced 1.2 s ahead by sound and by snow streaking across the glass.
 
 - **Win a night:** last until the end of it. The number of travellers saved carries forward.
 - **Lose a night:** a Hollow reaches the window. Restart is instant and resets only that night. Travellers saved on earlier nights stay saved.
-- **Ending:** after night 3, dawn breaks, the frost melts and the total out of 16 is shown. The best total is remembered in the browser.
+- **After night 3** comes an ending that cannot be lost. For part of it the player holds the scraper and must learn not to use it: a line of figures crosses the pane only while it stays frosted. There is no timer. Later `Space` opens the door. The rest is watched. `Esc` pauses all of it up to the morning, and once it has been seen `Space` skips the last two parts.
+- **Score:** the total out of 16 is shown at the end. The sixteenth traveller always arrives. The best total is remembered in the browser.
 
 ## Difficulty curve
 

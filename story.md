@@ -1,6 +1,6 @@
 # FROSTPANE: story
 
-This file lists the text in the game as it is now. What it all means, and the parts still to be built, are in `story-v2.md` (in Vietnamese, full spoilers).
+This file lists the text in the game as it is now. What it all means is in `story-v2.md` (in Vietnamese). Both files spoil the ending.
 
 ## Premise
 
@@ -29,7 +29,8 @@ Tall, quiet, pale figures that the cold makes when it is left alone too long. Th
 - *Keep the window clear. Bring them home.*
 - Buttons: `Begin the watch` / `How to play` / `Credits`
 - While loading, the first button reads *"Growing the frost…"*
-- After a finished game: *"Best watch: N of 16 brought home"*
+- After a finished game: *"Best watch: N of 16 brought home"*, and the line under the title becomes *"Supper is at six."* The three old lanterns are lit, and somebody else is scraping the window
+- From then on `Space` skips the outside view and the morning
 
 ## How to play
 
@@ -89,7 +90,6 @@ Opening card: *"The wind has found the window again."*
 | Kasimir, the puppeteer | "Twenty of us in the box. Don't be alarmed, one of them is you." |
 | Runa, the mapmaker | "Nils has my map upside down, doesn't he. Good. Leave it." |
 | Emil, the lamplighter | "Forty lamps on my round. Yours was the only one that went out." |
-| The one who knocked | "You kept the light. Go and sleep. I'll watch." |
 
 ### Voices behind you
 
@@ -145,8 +145,37 @@ While the card is up and somebody is indoors: the shadows of everyone brought in
 - **Once, on night 2,** if Jory's lamb and the small Hollow are in sight together, the lamb calls and the Hollow turns its head.
 - When a Hollow is near, the keeper's quick breath mists the glass and the same drawing shows.
 
-### Dawn (ending)
-The wind drops. The frost melts off the whole pane by itself and nothing grows back. The Hollow stand at the tree line, and the sunlight goes through them until they are only snow.
+### After night 3
+
+The night does not end when the moon reaches the end of its line. Five parts follow, about two and a quarter minutes together. None of them can be lost.
+
+**1. Nine minutes.** The moon drifts past the end of the line. The scraper grows heavy, the eyes close twice, and the third time they stay shut. Nine seconds of black, nine ticks of the watch: a far church bell rung faster and faster until it chokes, a long low roar, silence, three knocks. When the eyes open the pane is solid ice and three pairs of pale eyes are right behind it. The glass starts to go white, as in a lost night. Then, behind the keeper:
+
+- "Should we wake them?" / "No. Put a log on."
+
+The stove flares without the player, and the white draws back. With fewer than two people indoors nobody speaks: the latch is heard, somebody sees to the stove, and the latch is heard again.
+
+**2. Thirty steps.** One lantern comes up on the left. It is hidden by frost, and it walks. It stops near the window; the three pairs of eyes turn to it and fall in behind it one by one, evenly spaced. The line crosses the pane towards the door. If the player scrapes, the three flinch and everything stops until the ice has closed again:
+
+- Hint: *"“Leave it. We know the way.”"*
+
+**3. The door.** Every traveller so far knocked twice and came in. This one knocks three times and waits. The log counter has become a latch. `Space` (or a click on it) opens the door; the knocks repeat, softer, for as long as it takes.
+
+- The one who knocked: "You kept the light. Go and sleep. I'll watch."
+
+A rope with one torn end is laid on the sill. The three old lanterns light, one after another. The eyes close again, slowly.
+
+**4. From outside.** *"Night one, 6 pm"*. The tree line in the storm, seen past a pale sleeve and a lantern. Fifteen others stand to the left and right, all facing one way, none of them moving. The cabin is dark.
+
+- A voice: "It's out."
+
+A thin gold line is drawn across the black window: the player's own first strokes from night one, played back, seen from the other side. Somebody small stands behind them with one arm up. The lanterns lift and everyone walks. When the window freezes over they stop; when it is scraped again they go on.
+
+- Hint: *"They walk while they can see you."*
+
+**5. Morning.** The frost lets go of the glass. Three lines of footprints lead from the three posts to the door and none lead away. On the sill twelve envelopes are open, and one sheet stands among them: *"Supper is at six. There's a chair."* The sun reaches the three old lanterns and they go out, each with a thread of smoke. The mug is empty. The watch is running.
+
+Outside, sixteen people walk away up the slope with their lanterns out: fifteen travellers, and one nobody has seen before. That one steps out of the line between the posts, turns round and waves. A hand in a pale sleeve is laid on the inside of the glass and leaves its print in the breath there.
 
 Ending text, by number of travellers saved out of 16:
 
@@ -156,7 +185,8 @@ Ending text, by number of travellers saved out of 16:
 | 11 to 15 | "The cabin is loud and warm, and there is not one clean cup left." |
 | 5 to 10 | "The kettle is on. In the valley, more windows are lighting up." |
 | 1 to 4 | "It was a long night. The rest of them came up with the sun." |
-| 0 | "It was a long night. They came up with the sun." |
+
+Whoever knocks at the end is always counted, so the lowest score is 1.
 
 Under all of them: *"Travellers brought home: N of 16"*. After six seconds that line fades, and in the same place comes the last line of the game: *"Brought home: 1 of 1"*
 

@@ -2,7 +2,7 @@
 
 > Tài liệu này tiết lộ toàn bộ cốt truyện, kể cả cú twist.
 >
-> **Gói A (chữ) và gói B (đồ vật, Hollow) đã có trong game.** Gói C (đoạn kết) chưa làm. `story.md` liệt kê đúng những gì game đang hiện. Chữ hiện trong game giữ tiếng Anh, kèm nghĩa tiếng Việt.
+> **Cả ba gói A, B, C đã có trong game.** `story.md` liệt kê đúng những gì game đang hiện. Chữ hiện trong game giữ tiếng Anh, kèm nghĩa tiếng Việt.
 
 ## 1. Bản hiện tại: có gì, thiếu gì
 
@@ -309,7 +309,7 @@ Màn hình đen. Tiếng gió to và sắc hơn hẳn, vì lần đầu tiên kh
 
 ### BÌNH MINH
 
-Sương tự tan khỏi kính. Vẫn ô cửa sổ đó, nhưng tầm mắt thấp hơn một chút, và hình phản chiếu mờ trên kính có một chiếc khăn đỏ. **Người đang nhìn không còn là bạn.**
+Sương tự tan khỏi kính. Vẫn ô cửa sổ đó, nhưng tầm mắt thấp hơn một chút. **Người đang nhìn không còn là bạn.** Người chơi nhận ra điều đó ở cuối cảnh, khi bàn tay đặt lên kính mặc đúng tay áo nhạt màu đã cầm đèn ở cảnh nhìn từ ngoài.
 
 **Trên bậu cửa:** tách trà cạn. Đồng hồ đã qua bốn giờ và vẫn chạy. Mười hai phong bì đã bóc. Tờ trên cùng đọc được:
 
@@ -319,11 +319,11 @@ Sương tự tan khỏi kính. Vẫn ô cửa sổ đó, nhưng tầm mắt th�
 
 Nắng chạm vào ba cây đèn. Chúng tắt, từng cây một, mỗi cây một sợi khói. Cây đàn trong phòng chơi lại giai điệu. Nốt cuối, nốt đã thiếu suốt ba đêm, vang lên bằng tiếng **vĩ kéo**, và bản nhạc chuyển sang Rê trưởng.
 
-Ngoài kia, đoàn người đi xuống núi, đèn đã tắt. Đếm được mười sáu: mười lăm người khách, và một người chưa từng thấy trong game, không cầm đèn. Người ấy đi được vì kính đang trong và có người đang nhìn.
+Ngoài kia, đoàn người rời đi theo lối họ đã đến, đèn đã tắt. Đếm được mười sáu: mười lăm người khách, và một người chưa từng thấy trong game, không cầm đèn. Người ấy đi được vì kính đang trong và có người đang nhìn.
 
-Đi đến giữa ba cọc gỗ, người ấy dừng lại, quay về phía cửa sổ và **giơ tay vẫy**. Giống hệt hình vẽ trên kính.
+Đi đến giữa ba cọc gỗ, người ấy bước ra khỏi hàng, quay về phía cửa sổ và **giơ tay vẫy**. Giống hệt hình vẽ trên kính.
 
-Hơi thở phả lên mặt kính từ bên trong. Trên vệt mờ có một dấu bàn tay áp vào.
+Hơi thở phả lên mặt kính từ bên trong. Một bàn tay áp vào đó, rồi rút đi và để lại dấu.
 
 **Chữ kết.** Dòng đầu theo số người cứu được, dòng sau là điểm số quen thuộc:
 
@@ -332,7 +332,7 @@ Hơi thở phả lên mặt kính từ bên trong. Trên vệt mờ có một d�
 | 16 | "Every lantern on the slope is on your sill." (giữ nguyên) |
 | 11 đến 15 | "The cabin is loud and warm, and there is not one clean cup left." (giữ nguyên) |
 | 5 đến 10 | "The kettle is on. In the valley, more windows are lighting up." (giữ nguyên) |
-| 1 đến 4 | "It was a long night. **The rest of them came up with the sun.**" *(Những người còn lại lên đến nơi cùng mặt trời.)* Cho đến khi có gói C vẫn có thể cứu được 0 người, khi đó là "They came up with the sun." |
+| 1 đến 4 | "It was a long night. **The rest of them came up with the sun.**" *(Những người còn lại lên đến nơi cùng mặt trời.)* |
 
 > *Travellers brought home: 14 of 16*
 
@@ -397,17 +397,16 @@ Chia ba gói, mỗi gói chạy được độc lập.
 - Con cừu nằm ở đầu phải bậu cửa, vì gầm bậu cửa nằm ngoài khung hình.
 - Độ khó không đổi khi chạy người chơi mô phỏng trên bản trước và bản sau.
 
-**Gói C, đoạn kết.**
+**Gói C, đoạn kết. Đã xong.** Những điểm khác với bản thảo:
 
-- "Ba mươi bước" gần như không cần hình mới. Kính đã vẽ được quầng sáng của ba người đi và ba Hollow cùng lúc, cảnh này dùng một và ba.
-- Nhát cạo đầu tiên: lưu tọa độ chuột trên kính trong vài giây đầu đêm một rồi phát lại.
-- Đêm ba còn năm người theo lịch, người thứ mười sáu do kịch bản điều khiển.
-- Cảnh tốn công nhất là nhìn từ ngoài: cần dựng mặt ngoài căn lều và một vị trí máy quay mới.
-
-**Nếu chỉ đủ sức làm một phần:** gói A, ba cây đèn, "Ba mươi bước", cảnh nhìn từ ngoài và "1 of 1".
+- Đoàn người và ba Hollow đợi nhau trước cửa sổ rồi mới đi tiếp, để người chơi kịp thấy từng cặp mắt nối vào hàng.
+- Khăn đỏ phản chiếu trên kính bị bỏ. Trên nền tuyết sáng nó chỉ là một vệt hồng. Tay áo nhạt màu làm thay việc đó.
+- Trong cảnh nhìn từ ngoài, giữa chừng cửa sổ đóng băng và mọi người đứng lại, sau đó một nhát cạo mới cho họ đi tiếp. Nhát này không lấy từ người chơi.
+- Đêm ba giãn khoảng cách giữa các khách từ 18 lên 22 giây, vì chỉ còn năm người theo lịch.
+- Lần đầu xem không bỏ qua được. Từ lần thứ hai, `Space` bỏ qua cảnh nhìn từ ngoài và bình minh.
 
 ## 10. Cần bạn quyết
 
 1. **Hollow nhỏ là một đứa trẻ.** Đây là chi tiết nặng nhất. Nó chỉ được gợi qua cỡ người và chiếc găng, nhưng ai để ý sẽ hiểu. Muốn nhẹ hơn: đổi thành người học việc của Bram, cao bằng người lớn, đeo tạp dề bột mì.
 2. **Vì sao đèn tắt chiều hôm đó.** Kịch bản để ngỏ: hết củi, kiệt sức, hay người canh đã thôi muốn thắp. Tôi đề nghị giữ mơ hồ và không thêm gợi ý nào nghiêng về khả năng cuối.
-3. **Độ dài.** Game đang khoảng sáu phút. Hai đoạn xen giữa đã gộp vào thẻ đóng đêm nên không tốn thêm thời gian. Chỉ còn phần kết sẽ làm game dài hơn.
+3. **Độ dài.** Game đang khoảng sáu phút. Hai đoạn xen giữa đã gộp vào thẻ đóng đêm nên không tốn thêm thời gian. Phần kết dài khoảng hai phút mười lăm giây, đưa cả game lên khoảng chín phút.

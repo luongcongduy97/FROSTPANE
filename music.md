@@ -36,6 +36,8 @@ Tempo 63 bpm, 4/4, D minor (natural), resolving to D major at dawn.
 
 **Dawn** moves everything to D major and plays the full theme once, ending on the note that was missing all night, with a small rising chord under it.
 
+**The ending.** The music stops when the watch starts to run and stays away until morning. The dawn theme then plays once, and its last note, the one missing all night, is joined by a bowed string: two detuned saws through a soft low-pass, with vibrato that comes in late.
+
 ## Sound effects
 
 | Sound | How it is made | When it plays |
@@ -57,5 +59,10 @@ Tempo 63 bpm, 4/4, D minor (natural), resolving to D major at dawn.
 | Hollow caught | one faint high glass note | a Hollow comes into sight |
 | Heartbeat | paired low sine thumps | a Hollow within 5 m |
 | Hollow leaves | reversed bell swell | pushed back into the trees |
+| Watch | two very short band-passed ticks | once a second through the nine seconds of black, at the end of night 3 |
+| Far bell | four partials through a low-pass, the last three cut short | in the same black, faster and faster until it stops |
+| Slide | brown noise swelling from 60 to 210 Hz with a falling sine | in the same black |
+| Three knocks | low falling sines with a wooden burst | end of the black, and at the door until it is opened |
+| Latch | two clicks and a thud | the door opens, and closes |
 | Lost night | fast crackle over the whole stereo field, then near silence | a Hollow reaches the window |
 | UI hover / click | short soft wooden tick / tick with a bell partial | menus |
