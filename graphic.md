@@ -46,6 +46,17 @@ Resolution scales down automatically if the frame rate drops.
 
 **Scraped edges** pile up a bright rim of broken ice. **Freshly cleared glass** is wet, with fine streaks and beads that dry in a few seconds. **Melting** peels the glaze off first, so for a moment only the bare stems hang on the glass.
 
+## How the models are made
+
+No model is loaded; each one is grown in code when the game starts, from a small sculpting kit:
+
+- **Four surfaces.** A lathe whose outline can swell and pinch round the turn (coats, hats, bells, jars), a tube along a smooth curve with a changing, flattenable section (sleeves, scarves, antlers, plaits, rope), a lumpy ball (fur, fleece, snow, bread) and a soft box (bags, packs, bottles).
+- **Paint.** Colour is a function of the position on the surface: blush on cheeks, stripes on a scarf, rings on a log end.
+- **Shade in the creases.** After a model is built, its surface is marked in a voxel grid and short rays are cast from every vertex. The result is stored per vertex, so folds and overlaps are dark at no cost per frame.
+- **Materials.** Each vertex carries a material number and a coordinate in metres. One shader function gives wool, fur, knitting, leather, skin, wood, metal, glaze, basketwork, paper, snow and bark their own grain, relief and shine. Fine patterns fade out with distance before they can shimmer.
+- **Pines** are whorls of curved boughs. The needles are cut out in the shader and the snow is a separate layer on top. There are three versions, by distance.
+- **Distance.** Travellers more than 11 m away use the same shapes with a quarter of the facets.
+
 ## Figures: different by shape first
 
 | | Traveller | Hollow |
@@ -57,18 +68,18 @@ Resolution scales down automatically if the frame rate drops.
 | When seen | lantern flares, walks | flinches, slides back |
 | When hidden | huddles down, lantern dims | leans forward, comes closer |
 
-Each of the sixteen travellers has their own coat, scarf, height, hat and load: a postman's satchel, a basket of loaves, a fiddle case, a lamb, map tubes, a bell, a box of puppets. The last one, who knocks, carries rope and an ice axe.
+Each of the sixteen travellers has their own coat, scarf, height, hat, hair, face and load: a postman's satchel, a basket of loaves, a fiddle case, a lamb, map tubes, a bell, a box of puppets. The last one, who knocks, carries rope and an ice axe.
 
-The three Hollow share one body and differ in what they carry: an orange scarf and a bow; a single red mitten on a figure two thirds the size; broad shoulders, a yellow scarf and a turn of rope. Until they thaw these parts are the same ice as the rest.
+The three Hollow share one body and differ in what they carry: an orange scarf and a bow; a single red mitten on a figure two thirds the size; broad shoulders, a yellow scarf and a turn of rope. Until they thaw these parts are the same ice as the rest. Near the window their arms swing up from the shoulder, while hands, bow and rope go on hanging from the wrist. Travellers' mittens take a dull shade of their own coat, so that no red or orange hand gives a false clue.
 
 ## Props
 
-Everything on and around the sill is built from the same simple parts as the figures. Props fade in through a noise dither, can be covered in rime, and have their light softened so that the lanterns behind do not burn them out. The map and the finger drawing on the glass are painted on small canvases at start-up. The row of shadows on the closing cards is drawn in the pane shader.
+Everything on and around the sill is built with the same kit as the figures. Props fade in through a noise dither, can be covered in rime, and have their light softened so that the lanterns behind do not burn them out. The map and the finger drawing on the glass are painted on small canvases at start-up. The row of shadows on the closing cards is drawn in the pane shader.
 
 ## The ending
 
 - **Eyelids and white-out** are two values in the last pass.
-- **From outside:** the same slope, trees, snow and travellers seen from the tree line, with a second sky, the outside of the cabin and more ground behind it. These are only drawn in this scene. The window there reads the same frost grid as the pane, so a stroke recorded on night one can be played back into it. The light on the snow follows how much of it is clear.
+- **From outside:** the same slope, trees, snow and travellers seen from the tree line, with a second sky, the outside of the cabin (logs, shutters, stone chimney, a snow-covered roof with icicles) and more ground behind it. The lantern by the door stays dark: only the window may be alight. These are only drawn in this scene. The window there reads the same frost grid as the pane, so a stroke recorded on night one can be played back into it. The light on the snow follows how much of it is clear.
 - **Morning:** the camera leaves its place for the first time and looks along the sill. Sixteen travellers' views are kept ready for the two crowd scenes.
 
 ## Effects
