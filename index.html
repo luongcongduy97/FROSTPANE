@@ -2052,11 +2052,12 @@ addEventListener('keydown', e => {
   if (e.code === 'KeyM') mute(); if (e.code === 'KeyF') fullscreen();
 });
 
+const handPace = () => BODY.contains('touch') ? Math.min(1, innerHeight / (5.1 * cam.half) / 460) : 1;     // on a small screen a finger crosses more glass for the same movement, so the blade judges its speed as if the pane were as large as on a full HD screen: 460 px to the metre
 function scrapeInput(dt) {
   toPane(); if (tale.heavy > .01) { const k = 1 - Math.exp(-lerp(22, 1.1, tale.heavy) * dt); mouse.px = lerp(mouse.lx, mouse.px, k); mouse.py = lerp(mouse.ly, mouse.py, k); } if (!mouse.has) { mouse.lx = mouse.px; mouse.ly = mouse.py; mouse.has = true; }
   const dx = mouse.px - mouse.lx, dy = mouse.py - mouse.ly, L = Math.hypot(dx, dy), v = L / Math.max(dt, 1e-3); mouse.v = damp(mouse.v, v, 14, dt);
   if (L > .002) { const k = 1 - Math.exp(-L * 26); mouse.dirx = lerp(mouse.dirx, dx / L, k); mouse.diry = lerp(mouse.diry, dy / L, k); }
-  let off = 0; if (mouse.down && canScrape() && !world.lost) { off = world.scrape(mouse.lx, mouse.ly, mouse.px, mouse.py, mouse.v); if (world.n === 0 && (reel.length || off > .0008) && reel.length < 1200) { if (!reel.length) reel.at0 = time; if (time - reel.at0 < 12) reel.push([time - reel.at0, mouse.lx, mouse.ly, mouse.px, mouse.py, mouse.v]); } }
+  let off = 0; if (mouse.down && canScrape() && !world.lost) { const v = mouse.v * handPace(); off = world.scrape(mouse.lx, mouse.ly, mouse.px, mouse.py, v); if (world.n === 0 && (reel.length || off > .0008) && reel.length < 1200) { if (!reel.length) reel.at0 = time; if (time - reel.at0 < 12) reel.push([time - reel.at0, mouse.lx, mouse.ly, mouse.px, mouse.py, v]); } }
   mouse.grit = damp(mouse.grit, clamp(off / Math.max(L * BLADE * 2, .002)), 12, dt); mouse.press = damp(mouse.press, mouse.down ? 1 : 0, 16, dt);
   if (off > .0004) {                                                       // shavings fly off the blade
     if (world.firstScrape && hintT > 100) unhint(); const n = Math.min(9, 1 + off * 260 | 0), ux = dx / (L || 1), uy = dy / (L || 1);

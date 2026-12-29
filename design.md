@@ -700,7 +700,7 @@ Figures behind frost are not invisible. Lantern light and pale eyes still bleed 
 
 - Frost spreads cell to cell from the frame and from the edge of every scraped patch. It runs faster along crystal stems, so branches shoot out first and fill in afterwards.
 - Freshly scraped glass stays clear for a moment before frost can take it again.
-- The scraper is 0.28 m wide. Strokes up to about 3.4 m/s clean fully. Faster ones skate over the ice and leave some behind, so frantic scribbling is not the best answer.
+- The scraper is 0.28 m wide. Strokes up to about 3.4 m/s clean fully. Faster ones skate over the ice and leave some behind, so frantic scribbling is not the best answer. Under a finger these speeds are scaled to the size of the pane on the screen, so the same movement of the hand cleans as well as it does on a full HD monitor. On a phone held sideways that puts the limit at 9 to 11 m/s.
 - The full pane can never be kept clear. Sweeping the whole window non-stop holds about 30% of it. Following the figures that matter takes 10 to 15%.
 - On night 1 a patch 0.8 m across starts to close after about 3 seconds and is gone after about 11.
 
