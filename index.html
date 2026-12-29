@@ -14,7 +14,7 @@
   :root { --ink:#f4ead8; --dim:rgba(244,234,216,.74); --amber:#ffb965; --ice:#bfeaff; }
   * { box-sizing:border-box; }
   html,body { margin:0; height:100%; overflow:hidden; background:#080c14; color:var(--ink);
-    font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif; user-select:none; -webkit-user-select:none; }
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; touch-action:none; }
   canvas { position:fixed; inset:0; width:100%; height:100%; display:block; }
   body.play canvas { cursor:none; }
   .low { position:fixed; left:50%; white-space:nowrap; pointer-events:none; opacity:0; transition:opacity .7s,transform .7s; text-align:center; }
@@ -40,6 +40,8 @@
   body.late #hush { color:var(--ink); }
   body.latch #logs { opacity:1; pointer-events:auto; cursor:pointer; }
   #logs svg { width:2.7em; height:1.7em; vertical-align:middle; fill:none; stroke:#ffc98a; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+  .tap, body.touch .key { display:none; } body.touch .tap { display:inline; }                                   /* what a finger does, in place of keys */
+  body.touch #logs { left:0; bottom:0; padding:12px 22px 12px 2.2vw; font-size:16px; } body.touch.play:not(.still):not(.shut) #logs { pointer-events:auto; }
   body.latch #logs svg { animation:latch 2.6s ease-in-out infinite; }
   @keyframes latch { 50% { opacity:.45; } }
   kbd { font:inherit; font-size:.86em; letter-spacing:.05em; padding:.1em .6em .16em; border:1px solid rgba(244,234,216,.42); border-radius:5px; background:rgba(20,10,5,.55); color:var(--ink); }
@@ -130,7 +132,7 @@
 <div id="night" aria-hidden="true"><div id="moon"></div></div>
 <div id="hint" class="low" role="status"></div>
 <div id="say" class="low" role="status"></div>
-<div id="logs"><kbd>Space</kbd><span id="logbox"></span></div>
+<div id="logs"><kbd class="key">Space</kbd><kbd class="tap">Tap</kbd><span id="logbox"></span></div>
 
 <div class="veil on" id="title">
   <h1 aria-label="FROSTPANE"></h1>
@@ -146,7 +148,8 @@
     <div class="fig"><svg viewBox="0 0 80 100" aria-hidden="true"><path d="M36 34c-3 8-8 10-9 18l-3 22 6 1 3-17-6 38c8-6 20-6 27 0l-7-38 4 17 6-1-4-22c-1-8-6-10-9-18z" fill="#7fb0c8"/><ellipse cx="40" cy="24" rx="7.5" ry="11.5" fill="#a9cfe0"/><path d="M36 15c-3-5-9-6-10-13M30 9l-7-1M44 15c3-5 9-6 10-13M50 9l7-1" stroke="#cfeaf6" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="37" cy="23" r="1.9" fill="#fff"/><circle cx="43" cy="23" r="1.9" fill="#fff"/><ellipse cx="40" cy="23" rx="13" ry="6" fill="#dffcff" opacity=".25"/></svg>
       <div><h3>The Hollow</h3><p><b>Hidden</b> by frost, they creep closer.<br><b>Seen</b>, they back away. Never let one reach the window.</p></div></div>
   </div>
-  <div class="keys"><span><kbd>Hold left mouse</kbd> and drag to scrape</span><span><kbd>Space</kbd> stoke the stove, melt it all, a few logs a night</span><span><kbd>Esc</kbd> pause</span><span><kbd>M</kbd> mute</span><span><kbd>F</kbd> fullscreen</span></div>
+  <div class="keys"><span class="key"><kbd>Hold left mouse</kbd> and drag to scrape</span><span class="key"><kbd>Space</kbd> stoke the stove, melt it all, a few logs a night</span><span class="key"><kbd>Esc</kbd> pause</span><span class="key"><kbd>M</kbd> mute</span><span class="key"><kbd>F</kbd> fullscreen</span>
+    <span class="tap"><kbd>Drag a finger</kbd> to scrape</span><span class="tap"><kbd>Tap the logs</kbd> stoke the stove, melt it all, a few logs a night</span></div>
   <div class="menu"><button class="main" data-to="title">Back</button></div>
 </div>
 <div class="veil" id="credits">
@@ -164,7 +167,7 @@
   <h2>The glass went white.</h2>
   <p id="lostP">A Hollow reached the window.</p>
   <div class="menu"><button class="main" id="again">Try this night again</button><button data-home>Title screen</button></div>
-  <p class="sm">or press <kbd>Space</kbd></p>
+  <p class="sm key">or press <kbd>Space</kbd></p>
 </div>
 <div class="veil" id="paused">
   <h2>The storm waits.</h2>
@@ -1978,7 +1981,7 @@ const AU = (() => {
 /* ================================================================ game flow, screens, input */
 const TITLES = ['title', 'how', 'credits'], tale = {}, crowd = Array.from({ length: 16 }, () => new TravellerView());                   // tale: the state of everything after the third night
 const world = new World(crystal.speed), walkers = [0, 1, 2].map(() => new TravellerView()), ghosts = [0, 1, 2].map(() => new HollowView());
-const mouse = { x: 0, y: 0, down: false, px: 0, py: 0, lx: 0, ly: 0, has: false, v: 0, dirx: 1, diry: 0, ang: 0, press: 0, grit: 0, load: 0 }, feel = { a: spring(), z: spring(.075), x: spring(.5), y: spring() }, ray = V3();
+const mouse = { x: 0, y: 0, down: false, id: 0, px: 0, py: 0, lx: 0, ly: 0, has: false, v: 0, dirx: 1, diry: 0, ang: 0, press: 0, grit: 0, load: 0 }, feel = { a: spring(), z: spring(.075), x: spring(.5), y: spring() }, ray = V3();
 let mode = 'title', modeT = 0, fade = 0, time = 0, wind = 0, blow = 3, stoke = 0, breath = 0, breathT = 2, heartT = 0, warnT = -9, saved = [0, 0, 0];
 const AWAKE = ['play', 'nine', 'steps', 'door'], BODY = document.body.classList, done = () => store.get('done', 0) > 0;                    // done: the ending has been seen before
 let held = null, reel = [];                                                 // held: what a pause interrupted. reel: the first seconds of scraping on night one
@@ -2006,7 +2009,7 @@ const drawBest = () => { const b = store.get('best', -1); $('best').textContent 
 
 function toTitle() { clearTale(); $('tag').textContent = done() ? 'Supper is at six.' : 'Keep the window clear. Bring them home.'; cup.full = cup.served = false; world.reset(0); world.frost.reset(0); for (let i = 0; i < 120; i++) world.frost.step(1 / 30, .10); world.travellers = []; U.uDawn.value = 0; saved = [0, 0, 0]; sillLamps.forEach(l => { l.lit = false; l.to = 0; l.show = false; }); unhint(); unsay(); shush(0); stoke = 0; drawBest(); setMode('title'); AU.song(false); }
 function openNight(n) { clearTale(); cup.full = n > 0 && cup.served; world.reset(n, true); if (n === 0) { saved = [0, 0, 0]; losses = 0; sillLamps.forEach(l => l.lit = false); } U.uDawn.value = 0; drawLogs(); drawSill(); unsay(); shush(0); unhint(); $('cardO').textContent = world.N.ord; $('cardN').textContent = world.N.name; $('cardP').textContent = world.N.open; setMode('card'); shake.back.x = .34 * calm; AU.S.crack(.4); if (n) AU.song(false); }
-function play(n) { clearTale(); if (n === 0) reel = []; world.reset(n); stoke = 0; drawLogs(); drawSill(); unsay(); shush(10); told.clear(); unhint(); setMode('play'); AU.S.crack(.3); if (n === 0) hint('Hold left mouse and drag to scrape the frost.', 999); }
+function play(n) { clearTale(); if (n === 0) reel = []; world.reset(n); stoke = 0; drawLogs(); drawSill(); unsay(); shush(10); told.clear(); unhint(); setMode('play'); AU.S.crack(.3); if (n === 0) hint(BODY.contains('touch') ? 'Drag a finger to scrape the frost.' : 'Hold left mouse and drag to scrape the frost.', 999); }
 function again() { AU.song(false); play(world.n); }
 function finish() {                                                         // the night is over
   saved[world.n] = world.home.length; for (const i of world.home) sillLamps[i].lit = true; drawSill(); unhint();
@@ -2032,12 +2035,13 @@ const on = (id, fn) => $(id).onclick = () => { if (mode !== 'play') fn(); };
 on('go', () => openNight(0)); on('again', again); on('restart', again); on('resume', resume); on('next', () => openNight(world.n + 1)); on('anew', () => { toTitle(); openNight(0); });
 document.querySelectorAll('[data-to]').forEach(b => b.onclick = () => { setMode(b.dataset.to); }); document.querySelectorAll('[data-home]').forEach(b => b.onclick = toTitle);
 document.querySelectorAll('.menu button').forEach(b => { b.addEventListener('pointerenter', () => AU.S.tick()); b.addEventListener('click', () => AU.S.press()); });
-const aim = e => { mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = 1 - e.clientY / innerHeight * 2; };
-addEventListener('pointerdown', e => { AU.init(); if (mode === 'card' && modeT > .6 && !e.target.closest('#tools')) play(world.n); if (e.button === 0 && canScrape() && !e.target.closest('#tools')) { aim(e); mouse.down = true; mouse.has = false; } }, true);
-addEventListener('pointermove', aim); addEventListener('pointerup', e => { if (e.button === 0) mouse.down = false; }); addEventListener('contextmenu', e => e.preventDefault());
+const aim = e => { if (mouse.down && e.pointerId !== mouse.id) return; mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = 1 - e.clientY / innerHeight * 2; };
+BODY.toggle('touch', matchMedia('(hover:none) and (pointer:coarse)').matches);
+addEventListener('pointerdown', e => { AU.init(); BODY.toggle('touch', e.pointerType === 'touch'); if (mode === 'card' && modeT > .6 && !e.target.closest('#tools')) play(world.n); if (e.button === 0 && canScrape() && (!mouse.down || e.pointerId === mouse.id) && !e.target.closest('#tools,#logs')) { aim(e); mouse.down = true; mouse.id = e.pointerId; mouse.has = false; } }, true);
+addEventListener('pointermove', aim); for (const t of ['pointerup', 'pointercancel']) addEventListener(t, e => { if (e.button <= 0 && e.pointerId === mouse.id) mouse.down = false; }); addEventListener('contextmenu', e => e.preventDefault());
 const pause = () => { mouse.down = false; if ([...AWAKE, 'outside'].includes(mode) && !world.lost) { held = [mode, modeT]; setMode('paused'); } };
 function resume() { const [m, t] = held; setMode(m); modeT = tale.p = t; }
-$('logs').onclick = () => openDoor();
+$('logs').onclick = () => openDoor(); $('logs').onpointerdown = () => { if (mode === 'play') world.stoke(); };                    // a second finger may do it while the first one scrapes
 addEventListener('blur', pause); document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) pause(); }); document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); AU.sleep(document.hidden); });
 addEventListener('keydown', e => {
   if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) { if (e.code === 'Space') e.preventDefault(); return; } AU.init();
