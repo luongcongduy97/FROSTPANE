@@ -54,6 +54,7 @@
   #tools svg { width:100%; height:100%; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
   #vol { width:clamp(70px,9vw,120px); accent-color:var(--amber); cursor:pointer; transition:width .3s,opacity .3s; }
   body.play #vol { width:0; opacity:0; pointer-events:none; }
+  body.touch #tools button { width:40px; height:40px; padding:9px; } body:not(.touch.play) #halt { display:none; }                /* Esc does this on a keyboard. 40 px just fits under the pane on a small phone */
   .veil { position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:1.5vh; padding:4vh 6vw;
     background:radial-gradient(ellipse at 50% 46%,rgba(6,12,24,.76),rgba(4,8,16,.35) 58%,rgba(3,6,12,.62)); opacity:0; visibility:hidden; transition:opacity .55s,visibility .55s; }
   .veil.on { opacity:1; visibility:visible; }
@@ -174,7 +175,7 @@
   <div class="menu"><button class="main" id="resume">Resume</button><button id="restart">Restart this night</button><button data-home>Title screen</button></div>
 </div>
 <div class="veil" id="end"><h2 id="endT"></h2><p id="endP"></p><div class="menu row"><button class="main" id="anew">Keep watch again</button><button data-home>Title screen</button></div></div>
-<div id="tools"><button id="mute" aria-label="Mute"></button><input id="vol" type="range" min="0" max="100" aria-label="Volume"><button id="full" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+<div id="tools"><button id="halt" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8.5 5v14M15.5 5v14"/></svg></button><button id="mute" aria-label="Mute"></button><input id="vol" type="range" min="0" max="100" aria-label="Volume"><button id="full" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
 <div class="veil" id="fail"><h2 id="failT"></h2><p id="failP"></p></div>
 
 <script type="module">
@@ -2041,6 +2042,7 @@ addEventListener('pointerdown', e => { AU.init(); BODY.toggle('touch', e.pointer
 addEventListener('pointermove', aim); for (const t of ['pointerup', 'pointercancel']) addEventListener(t, e => { if (e.button <= 0 && e.pointerId === mouse.id) mouse.down = false; }); addEventListener('contextmenu', e => e.preventDefault());
 const pause = () => { mouse.down = false; if ([...AWAKE, 'outside'].includes(mode) && !world.lost) { held = [mode, modeT]; setMode('paused'); } };
 function resume() { const [m, t] = held; setMode(m); modeT = tale.p = t; }
+$('halt').onclick = pause; $('halt').addEventListener('touchend', e => { e.preventDefault(); pause(); });                       // a second finger makes no click, and the click must not land on what takes the button's place
 $('logs').onclick = () => openDoor(); $('logs').onpointerdown = () => { if (mode === 'play') world.stoke(); };                    // a second finger may do it while the first one scrapes
 addEventListener('blur', pause); document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) pause(); }); document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); AU.sleep(document.hidden); });
 addEventListener('keydown', e => {

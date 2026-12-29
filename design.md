@@ -652,7 +652,7 @@ Everything on and around the sill is built with the same kit as the figures. Pro
 - **On the sill:** three old lanterns under rime at the left end, which are not part of the score. Then one small lantern per traveller, grey until they arrive. This is the score. Five on night 1, ten on night 2, sixteen on night 3, and the lit ones stay lit and warm the wood.
 - **Along the front of the sill:** the line each traveller says at the door, and in dim italics what the people indoors say to each other.
 - **Top centre:** a thin line with a moon that crosses it as the night passes.
-- **Bottom left:** remaining logs, with the Space key ("Tap" on a touch screen). **Bottom right:** sound and fullscreen.
+- **Bottom left:** remaining logs, with the Space key ("Tap" on a touch screen). **Bottom right:** sound and fullscreen, and a pause button on a touch screen.
 - Hints appear once, one short line, low on the pane.
 - Custom cursor: a brass ice scraper with a wooden handle that turns with the stroke.
 
@@ -681,7 +681,7 @@ Made for mouse and keyboard, playable by touch. About 9 minutes: three nights an
 
 Moving the mouse also shifts the viewpoint slightly, so you can peek past the edge of a clear patch.
 
-On a touch screen, drag a finger to scrape and tap the logs, bottom left, to stoke the stove or open the door. A second finger can tap the logs while the first one scrapes. On-screen labels follow whatever was used last, mouse or finger.
+On a touch screen, drag a finger to scrape and tap the logs, bottom left, to stoke the stove or open the door. A second finger can tap the logs while the first one scrapes. The pause button is at the bottom right. On-screen labels follow whatever was used last, mouse or finger.
 
 ### Seeing
 
